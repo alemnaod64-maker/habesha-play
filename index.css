@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "Noto Sans Ethiopic", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Ethiopic", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    background-color: #0B0F14;
+    color: #F4F1EA;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Traditional Habesha Tilet woven geometric accent hairline */
+.tilet-band {
+  height: 4px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #2563EB 0px,
+    #2563EB 14px,
+    #38BDF8 14px,
+    #38BDF8 24px,
+    #16A34A 24px,
+    #16A34A 32px,
+    #FFFFFF 32px,
+    #FFFFFF 40px
+  );
+}
+
+/* Subtle compositor-only panel entry */
+@keyframes habesha-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes habesha-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes habesha-sheen {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes habesha-ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.habesha-enter {
+  animation: habesha-enter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.habesha-float {
+  animation: habesha-float 3.2s ease-in-out infinite;
+}
+
+.habesha-ken-burns {
+  animation: habesha-ken-burns 18s ease-in-out infinite;
+}
+
+.sunlit-card {
+  background: linear-gradient(155deg, rgba(22, 39, 72, 0.94) 0%, rgba(15, 29, 54, 0.96) 60%, rgba(36, 30, 22, 0.92) 100%);
+  border-color: rgba(245, 196, 108, 0.28);
+}
+
+.btn-3d-blue {
+  background: linear-gradient(180deg, #3B82F6 0%, #2563EB 55%, #1D4ED8 100%);
+  box-shadow: 0 5px 0 0 #1E3A8A, inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-3d-blue:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 0 #1E3A8A, inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-3d-emerald {
+  background: linear-gradient(180deg, #10B981 0%, #059669 60%, #047857 100%);
+  box-shadow: 0 5px 0 0 #064E3B, inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.btn-3d-emerald:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 0 #064E3B, inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-3d-sun {
+  background: linear-gradient(180deg, #F59E0B 0%, #D97706 60%, #B45309 100%);
+  box-shadow: 0 5px 0 0 #78350F, inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-3d-sun:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 0 #78350F, inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
+}
+
+/* Stage 11: 3D Card & Tactile Tile Surfaces */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-3d-elevation {
+  box-shadow:
+    0 3px 0 rgba(15, 23, 42, 0.35),
+    0 8px 16px -4px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.tile-3d-bevel {
+  box-shadow:
+    0 4px 0 rgba(0, 0, 0, 0.48),
+    0 8px 14px -4px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+[data-drop-active="true"] {
+  box-shadow: 0 0 0 2px #38BDF8, 0 0 22px rgba(56, 189, 248, 0.55) !important;
+  background-color: rgba(37, 99, 235, 0.24) !important;
+  transform: scale(1.03);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+@keyframes habesha-hand-swipe {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+    opacity: 0.2;
+  }
+  20% {
+    transform: translate(0px, 0px) scale(0.92);
+    opacity: 1;
+  }
+  75% {
+    transform: translate(74px, -36px) scale(0.92);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(82px, -42px) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes habesha-hand-tap {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  45% {
+    transform: scale(0.82) translateY(3px);
+    opacity: 1;
+  }
+}
+
+@keyframes habesha-pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.animate-tutorial-swipe {
+  animation: habesha-hand-swipe 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-tutorial-tap {
+  animation: habesha-hand-tap 1.4s ease-in-out infinite;
+}
+
+.animate-tutorial-ring {
+  animation: habesha-pulse-ring 1.4s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

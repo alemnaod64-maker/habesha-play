@@ -1,0 +1,22 @@
+Dish photos, landscape 4:3, JPG, about 1200x900 and under 200 KB:
+shiro.jpg
+doro-wat.jpg
+tsebhi-sga.jpg
+birsen.jpg
+alicha-ater.jpg
+alicha-atkilt.jpg
+hamli.jpg
+fosolia.jpg
+salata.jpg
+tibs.jpg
+kitfo.jpg
+ful.jpg
+fitfit.jpg
+kitcha-fitfit.jpg
+gaat.jpg
+ajibo.jpg
+himbasha.jpg
+injera.jpg
+bun.jpg
+Ingredient photos: i-<id>.jpg, for example i-on.jpg (onion).
+List each added file in PHOTOS inside index.html. Use only photos you own or have licensed.

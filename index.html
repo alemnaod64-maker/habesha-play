@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ti"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Winbaga Kitchen</title>
+<meta name="claude:search" content="A Tigrinya cooking app for Eritrean and Ethiopian dishes by Winbaga. Tap the ingredients you have, pick a dish, and follow picture-led steps with timers, in an Eritrean-themed design.">
+<style>
+:root{--bg:#fdf6e6;--card:#fff;--ink:#33190f;--blue:#1671b8;--green:#2e7d4f;--red:#b3261e;--gold:#e6a817;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1c120d;--card:#2e2018;--ink:#fbeed8;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1c120d;--card:#2e2018;--ink:#fbeed8;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Noto Sans Ethiopic",Kefa,system-ui,sans-serif}
+header{background:linear-gradient(105deg,var(--red) 38%,transparent 38.3%),linear-gradient(var(--green) 50%,var(--blue) 50%);color:#fff;text-align:center;padding:18px;text-shadow:0 1px 4px #000}
+header b{display:block;font-size:28px}
+.tibeb{height:18px;background:conic-gradient(from 45deg,var(--gold) 25%,var(--red) 0 50%,var(--gold) 0 75%,var(--green) 0) 0 0/18px 18px}
+.mesob{width:76px;height:76px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;font-size:42px;border:4px solid var(--gold);background:repeating-conic-gradient(var(--red) 0 10deg,var(--gold) 0 20deg,var(--green) 0 30deg)}
+.mesob i{font-style:normal;background:var(--card);border-radius:50%;width:56px;height:56px;display:grid;place-items:center;text-shadow:none}
+main{max-width:640px;margin:auto;padding:14px}
+button{font:inherit;color:inherit;background:var(--card);border:2px solid #e6a81766;border-radius:18px;padding:10px;cursor:pointer}
+.on,.go{background:var(--green);border-color:var(--gold);color:#fff}
+.row{display:flex;gap:8px;margin:10px 0}.row>*{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.e{display:block;font-size:36px;line-height:1.3}
+.act{font-size:88px;text-align:center;line-height:1.2}
+.big{text-align:center;font-size:26px;margin:6px}
+.ring{width:130px;height:130px;margin:10px auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--red) var(--p),#8884 0)}
+.ring span{width:104px;height:104px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:24px}
+button{box-shadow:0 3px 0 #e6a81766;transition:transform .08s}button:active{transform:translateY(3px) scale(.96);box-shadow:none}
+.tile{min-height:112px;font-size:19px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{min-height:92px}.mesob+br,header br+br{display:none}
+#tb{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:none;background:var(--red);color:#fff;font-size:20px;z-index:5}
+main{padding-bottom:70px}
+</style></head><body>
+<header id="hd"><svg width="90" height="90" xmlns="http://www.w3.org/2000/svg" viewBox="100 100 824 824"><g transform="translate(512 512) scale(1) translate(-512 -512)"><circle cx="512" cy="512" r="390" fill="#e6a817"/><path d="M512 150l26 36-26 36-26-36z" fill="#2e7d4f" transform="rotate(0.0 512 512)"/><path d="M512 150l26 36-26 36-26-36z" fill="#1671b8" transform="rotate(22.5 512 512)"/><path d="M512 150l26 36-26 36-26-36z" fill="#2e7d4f" transform="rotate(45.0 512 512)"/><path d="M512 150l26 36-26 36-26-36z" fill="#1671b8" transform="rotate(67.5 512 512)"/><path d="M512 150l26 36-26 36-26-36z" fill="#2e7d4f" transform="rotate(90.0 512 512)"/><path d="M512 150l26 36-26 36-26-36z" fill="#1671b8" transform="rotate(112.5 512 512)"/><path d="M512 150l26 36-26 36-26-36z" fill="#2e7d4f" transform="rotate(135.0 512 512)"/><path d="M512 150l26 36-26 36-26-36z" fill="#1671b8" transform="rotate(157.5 512 512)"/><path d="M512 150l26 36-26 36-26-36z" fill="#2e7d4f" transform="rotate(180.0 512 512)"/><path d="M512 150l26 36-26 36-26-36z" fill="#1671b8" transform="rotate(202.5 512 512)"/><path d="M512 150l26 36-26 36-26-36z" fill="#2e7d4f" transform="rotate(225.0 512 512)"/><path d="M512 150l26 36-26 36-26-36z" fill="#1671b8" transform="rotate(247.5 512 512)"/><path d="M512 150l26 36-26 36-26-36z" fill="#2e7d4f" transform="rotate(270.0 512 512)"/><path d="M512 150l26 36-26 36-26-36z" fill="#1671b8" transform="rotate(292.5 512 512)"/><path d="M512 150l26 36-26 36-26-36z" fill="#2e7d4f" transform="rotate(315.0 512 512)"/><path d="M512 150l26 36-26 36-26-36z" fill="#1671b8" transform="rotate(337.5 512 512)"/><circle cx="512" cy="512" r="282" fill="#fdf6e6"/><path d="M350 430L425 652L512 476L599 652L674 430" fill="none" stroke="#b3261e" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><path d="M512 420C470 385 540 360 505 315" fill="none" stroke="#2e7d4f" stroke-width="28" stroke-linecap="round"/></g></svg><br><b>Winbaga Kitchen</b>ባህላዊ መግቢ ሓበሻ 🌿<br><small>Traditional Taste. Smart Cooking.</small></header><div class="tibeb"></div><button id="tb"></button><main id="app"></main>
+<script>
+const I={};`shiro,🥣,ሽሮ;on,🧅,ሽጉርቲ;ga,🧄,ጻዕዳ ሽጉርቲ;oil,🫗,ዘይቲ;bb,🌶️,በርበረ;to,🍅,ኮሚደረ;ch,🐔,ደርሆ;nk,🧈,ጠስሚ;gi,🫚,ጅንጅብል;eg,🥚,እንቋቍሖ;le,🍋,ለሚን;be,🥩,ስጋ;li,🫘,ብርስን;pe,🟡,ዓተር;tu,🟠,ዕርዲ;cab,🥬,ካውሎ;po,🥔,ድንሽ;ca,🥕,ካሮቲ;gr,🌿,ሓምሊ;fa,🫛,ፋጆሊ;cl,🫑,ጎመርሽም;ro,🪴,ሮዝመሪን;mi,🔥,ሚጥሚጣ;fu,🫘,ፉል;br,🥖,ባኒ;in,🫓,እንጀራ;fl,🌾,ሓርጭ;yo,🥣,ርግኦ;mk,🥛,ጸባ;ye,🫧,ለቪቶ;su,🍬,ሽኮር;hl,🌰,ሄል;tf,🌾,ጣፍ;co,☕,ቡን;wa,💧,ማይ;sa,🧂,ጨው`.split(';').forEach(s=>{const [k,e,n]=s.split(',');I[k]={e,n}});
+const A={w:['🚿','ሕጸብ'],c:['🔪','ክተፍ'],f:['🍳','ቅሎ'],a:['➕','ወስኽ'],b:['♨️','ኣፍልሕ'],s:['🍲','ከዲንካ ኣብስል'],m:['🥄','ሕወስ'],d:['🫗','ጽማቑ ኣፍስስ'],k:['👐','ለውስ'],r:['⏳','ኣጽንሕ'],o:['🔥','ስንከት'],g:['⚙️','ጥሓን'],n:['🤲','ቆራርስ'],t:['🔥','ቁሎ'],p:['🍽️','ኣቕርብ']};
+// ስም | ስእሊ | ደቓይቕ | ነገራት | ደረጃታት (ተግባር:ነገራት:ደቓይቕ:መግለጺ)
+const R=`ሽሮ|🥘|35|shiro on ga oil bb to|c:on to;f:on:6;a:oil bb ga to:8;b:wa:0:3 ኩባያ;m:shiro:0:1 ኩባያ፣ ቀስ ኢልካ;s:shiro:15;p:in sa
+ጸብሒ ደርሆ|🍗|150|ch on bb nk ga gi eg le|w:ch le sa:30;c:on:0:5 ፍረ;f:on:30;a:nk bb:20;a:ga gi:5;s:ch wa:45:ደርሆ ምሉእ ብምሉእ ይብሰል;b:eg:10;a:eg sa:10
+ጸብሒ ስጋ|🥘|90|be on bb nk ga to|c:on be;f:on:15;a:nk bb:10;a:ga to:8;a:be:5;s:wa:45;p:sa in
+ጸብሒ ብርስን|🍛|50|li on bb oil ga gi|w:li:0:1 ኩባያ;f:on:10;a:oil bb ga gi:7;s:li wa:30:3 ኩባያ;p:sa in
+ኣሊጫ ዓተር|🟡|65|pe on oil ga gi tu|b:pe:30;f:on oil:8;a:ga gi tu:3;s:pe wa:20;p:sa in
+ኣሊጫ ኣትክልቲ|🥗|45|cab po ca on oil ga tu|c:cab po ca on;f:on oil:6;a:ga tu:2;s:ca po wa:12;s:cab:20;p:sa
+ሓምሊ|🥬|40|gr on oil ga gi|w:gr;c:gr on;f:on oil:6;s:gr wa:25;a:ga gi sa:5
+ፋጆሊ|🫛|35|fa ca on to oil ga|c:fa ca on;f:on oil:6;a:ga to:5;s:fa ca:20;p:sa
+ሰላጣ ኮሚደረ|🍅|10|to on cl le oil|w:to cl;c:to on cl;m:le oil sa;p:to
+ጥብሲ|🍖|25|be on nk cl ga ro|c:be on;f:be:8;a:on nk ga:5;a:cl ro sa:3;p:in
+ክትፎ|🥩|25|be nk mi|c:be:0:ንጹህ ካራ;f:nk mi:3;m:be:8:ስጋ ይብሰል። ጥረ ስጋ ሕማም ከምጽእ ይኽእል;p:sa
+ፉል|🫘|25|fu on to cl oil br|b:fu wa:12;m:fu sa;c:on to cl;a:on to cl oil;p:br
+ፍትፍት|🍲|20|in bb on to nk|c:on to;f:on:6;a:nk bb to:7;b:wa:3:1 ኩባያ;n:in;m:in
+ቅጫ ፍትፍት|🫓|30|fl nk bb|m:fl wa sa;o:fl:15:ክልቲኡ ሸነኽ;n:fl;m:nk bb;p:yo
+ጋዓት|🥣|25|fl nk bb yo|b:wa sa:0:2 ኩባያ;m:fl:12:1 ኩባያ፣ ብሓይሊ;p:fl:0:ኣብ ማእከል ጕድጓድ ግበር;a:nk bb yo
+ኣጅቦ|🧀|30|mk le|b:mk:10:1 ሊትሮ;a:le:5;d:mk:15:ብጨርቂ;a:sa
+ሕምባሻ|🍞|150|fl ye su oil hl|m:fl ye su hl;k:wa oil sa:10;r:fl:80:ክሳብ ዕጽፊ ዝኸውን;k:fl:0:ክቢ ጌርካ ስእሊ ሰንጥቕ;r:fl:20;o:fl:30:190°C
+እንጀራ|🫓|60|tf ye|m:tf wa ye:0:2 ኩባያ ጣፍ፣ 2½ ማይ;r:tf:0:2–3 መዓልቲ ይብኳዕ;b:tf wa:5:½ ኩባያ ኣብሲት፣ ኣዝሕለካ መልሶ;r:tf:45;o:tf:3:ክዒወካ ክደኖ፣ ኣይትገልብጦ
+ቡን|☕|30|co su|w:co;t:co:10;g:co;b:co wa:5:ኣብ ጀበና;r:co:5;p:co su`.split('\n').map(l=>{const [n,e,m,i,s]=l.split('|');return{n,e,m:+m,i:i.split(' '),s:s.split(';').map(x=>{const [a,g,t,d]=x.split(':');return{a,g:g.split(' '),t:+t||0,d:d||''}})}});
+// ዓቐን ን4 ሰብ
+const U={k:' ኩባያ',M:' ማንካ መግቢ',m:' ማንካ ሻሂ',f:' ፍረ',g:' ግራም',l:' ሊትሮ'},Q={};
+`ሽሮ|shiro=1k on=1f ga=2f oil=4M bb=2M to=1f
+ጸብሒ ደርሆ|ch=1200g on=5f bb=5M nk=4M ga=4f gi=1M eg=4f le=1f
+ጸብሒ ስጋ|be=600g on=3f bb=3M nk=3M ga=3f to=2f
+ጸብሒ ብርስን|li=1k on=2f bb=2M oil=4M ga=3f gi=1m
+ኣሊጫ ዓተር|pe=1k on=1f oil=4M ga=2f gi=1m tu=1m
+ኣሊጫ ኣትክልቲ|cab=500g po=3f ca=2f on=1f oil=4M ga=2f tu=1m
+ሓምሊ|gr=600g on=1f oil=3M ga=2f gi=1m
+ፋጆሊ|fa=400g ca=3f on=1f to=1f oil=3M ga=2f
+ሰላጣ ኮሚደረ|to=4f on=1f cl=1f le=1f oil=2M
+ጥብሲ|be=500g on=1f nk=2M cl=2f ga=2f ro=1m
+ክትፎ|be=500g nk=4M mi=1m
+ፉል|fu=2k on=1f to=1f cl=1f oil=3M br=4f
+ፍትፍት|in=3f bb=1M on=1f to=1f nk=2M
+ቅጫ ፍትፍት|fl=2k nk=3M bb=1M
+ጋዓት|fl=1k nk=3M bb=1M yo=1k
+ኣጅቦ|mk=1l le=3M
+ሕምባሻ|fl=4k ye=2m su=3M oil=4M hl=1m
+እንጀራ|tf=2k ye=¼m
+ቡን|co=½k su=4m`.split('\n').forEach(l=>{const [n,s]=l.split('|');Q[n]={};s.split(' ').forEach(p=>{const [k,q]=p.split('=');Q[n][k]=q.replace(/[kMmfgl]$/,u=>U[u])})});
+const ALL=[...new Set(R.flatMap(r=>r.i))];
+let have=new Set;try{have=new Set(JSON.parse(localStorage.getItem('have'))||[])}catch(e){}
+
+let recent=[],tk='',lock=null,last='h',audio=null;
+try{recent=JSON.parse(localStorage.getItem('recent'))||[]}catch(e){}
+let v='h',pcat=-1,pg=0,day=0,clip=null,sc=0,rt=0,mserv={},cur,n=0,end=0,len=0,tick;
+const $=document.getElementById('app');
+try{mserv=JSON.parse(localStorage.getItem('mserv'))||{}}catch(e){}
+let F='all',S=(()=>{try{return +localStorage.getItem('serv')||4}catch(e){return 4}})(),q='',shop={},rem=0,run=false,txt='';
+try{shop=JSON.parse(localStorage.getItem('shop'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('shop',JSON.stringify(shop))}catch(e){}};
+let L='ti',plan={},fav=[];
+try{L=localStorage.getItem('lang')||'ti';plan=JSON.parse(localStorage.getItem('plan'))||{};fav=JSON.parse(localStorage.getItem('fav'))||[]}catch(e){}
+const keep=(k,x)=>{try{localStorage.setItem(k,x)}catch(e){}};
+// ትግርኛ=አማርኛ
+const AM=Object.fromEntries(`ሽጉርቲ=ሽንኩርት|ጻዕዳ ሽጉርቲ=ነጭ ሽንኩርት|ዘይቲ=ዘይት|በርበረ=በርበሬ|ኮሚደረ=ቲማቲም|ደርሆ=ዶሮ|ጠስሚ=ቅቤ|ጅንጅብል=ዝንጅብል|እንቋቍሖ=እንቁላል|ለሚን=ሎሚ|ብርስን=ምስር|ዓተር=አተር|ዕርዲ=እርድ|ካውሎ=ጎመን ጥቅል|ድንሽ=ድንች|ካሮቲ=ካሮት|ሓምሊ=ጎመን|ፋጆሊ=ፎሶሊያ|ጎመርሽም=ቃሪያ|ሮዝመሪን=ሮዝሜሪ|ባኒ=ዳቦ|ሓርጭ=ዱቄት|ርግኦ=እርጎ|ጸባ=ወተት|ለቪቶ=እርሾ|ሽኮር=ስኳር|ማይ=ውሃ|ጸብሒ ደርሆ=ዶሮ ወጥ|ጸብሒ ስጋ=ቀይ ወጥ|ጸብሒ ብርስን=ምስር ወጥ|ኣሊጫ ዓተር=ክክ አልጫ|ኣሊጫ ኣትክልቲ=አትክልት አልጫ|ሰላጣ ኮሚደረ=ቲማቲም ሰላጣ|ቅጫ ፍትፍት=ቂጣ ፍርፍር|ፍትፍት=ፍርፍር|ጋዓት=ገንፎ|ኣጅቦ=አይብ|ሕምባሻ=አምባሻ|ቡን=ቡና|ሕጸብ=እጠብ|ክተፍ=ክተፍ|ቅሎ=ጥበስ|ወስኽ=ጨምር|ኣፍልሕ=አፍላ|ከዲንካ ኣብስል=ከድነህ አብስል|ሕወስ=አማስል|ጽማቑ ኣፍስስ=ፈሳሹን አጥልል|ለውስ=አቡካ|ኣጽንሕ=አቆይ|ስንከት=ጋግር|ጥሓን=ፍጭ|ቆራርስ=ቆራርስ|ቁሎ=ቁላ|ኣቕርብ=አቅርብ|ቀስ ኢልካ=ቀስ ብለህ|ደርሆ ምሉእ ብምሉእ ይብሰል=ዶሮው ሙሉ በሙሉ ይብሰል|ንጹህ ካራ=ንጹህ ቢላ|ስጋ ይብሰል። ጥረ ስጋ ሕማም ከምጽእ ይኽእል=ስጋው ይብሰል። ጥሬ ስጋ ሊያሳምም ይችላል|ክልቲኡ ሸነኽ=በሁለቱም በኩል|ብሓይሊ=በኃይል|ኣብ ማእከል ጕድጓድ ግበር=መሃሉን ጎድጉድ|ብጨርቂ=በጨርቅ|ክሳብ ዕጽፊ ዝኸውን=እጥፍ እስኪሆን|ክቢ ጌርካ ስእሊ ሰንጥቕ=ክብ አድርገህ ቅርጽ አውጣ|መዓልቲ ይብኳዕ=ቀን ይቡካ|ኣዝሕለካ መልሶ=አቀዝቅዘህ መልስ|ክዒወካ ክደኖ፣ ኣይትገልብጦ=አፍስሰህ ክደን፣ አትገልብጠው|ኣብ ጀበና=በጀበና|ማንካ መግቢ=የሾርባ ማንኪያ|ማንካ ሻሂ=የሻይ ማንኪያ|ፍረ=ፍሬ|ደቒቕ=ደቂቃ|መዓልቲ=ቀን|ዘለኒ=ያለኝ|መግብታት=ምግቦች|ዕዳጋ=ግዢ|መደብ=እቅድ|ኣብ ገዛኻ ዘሎ ጠውቕ=ቤትህ ያለውን ንካ|ድለ=ፈልግ|ኣትክልቲ=አትክልት|እኽሊ=እህል|ጥረታት=ጥራጥሬ|ቅመማት=ቅመሞች|ጸባን እንቋቍሖን=ወተትና እንቁላል|ካልእ=ሌላ|ኩሉ=ሁሉም|ጾም=ጾም|ብዘይ ስጋ=ያለ ስጋ|ቁርሲ=ቁርስ|ምሳሕ=ምሳ|ድራር=እራት|ቅልጡፍ=ፈጣን|ድሉው=ዝግጁ|ኣማራጺ=አማራጭ|ብዘይቲ=በዘይት|ምኽሻን ጀምር=ማብሰል ጀምር|ተመለስ=ተመለስ|ቀጽል=ቀጥል|ተወዲኡ=ተጠናቀቀ|ጀምር / ቀጽል=ጀምር / ቀጥል|ጠጠው=አቁም|ኣጽሪ=አጽዳ|ርኣይ=ተመልከት|ዝጎደለ ናብ ዝርዝር ወስኽ=የጎደለውን ወደ ዝርዝር ጨምር|ኣብ ዝርዝር ኣሎ=ዝርዝር ውስጥ አለ|ዝርዝር ባዶ እዩ። ካብ ሓደ መግቢ ወስኽ።=ዝርዝሩ ባዶ ነው። ከምግብ ጨምር።|ኣካፍል=አጋራ|ናይ ሰሙን ዝርዝር ግበር=የሳምንት ዝርዝር አዘጋጅ|ሰኑይ=ሰኞ|ሰሉስ=ማክሰኞ|ሓሙስ=ሐሙስ|ዓርቢ=ዓርብ|ቀዳም=ቅዳሜ|ሰንበት=እሑድ|ኣለርጂ=አለርጂ|ግሉተን=ግሉተን|ኢድካ ሕጸብ። ጥረን ብሱልን ፈላሊ።=እጅ ታጠብ። ጥሬና የበሰለ ለይ።|ዝተኸትፈ ስጋን፦ ውሽጡ=የተከተፈ ስጋ፦ ውስጡ|ይብሰል=ይብሰል|ዝተረፈ ኣብ ውሽጢ 2 ሰዓት ኣብ ፍሪጅ ኣእትዎ፤ ክትምገቦ ከለኻ ብደንቢ ኣውዒ።=የተረፈውን በ2 ሰዓት ውስጥ ፍሪጅ አስገባ፤ ስትበላው በደንብ አሙቅ።|ባህላዊ መግቢ=ባህላዊ ምግብ|ዘድሊ=የሚያስፈልግ|ኣብ ገዛ=ቤት ውስጥ|ግዛእ=ግዛ|ይኣክል=በቂ ነው|ውሑድ ብኽነት=ትንሽ ብክነት|ንቡር መጠን=መደበኛ መጠን|ዓቢ መጠን=ትልቅ መጠን|ዝተገዝአ ናብ ገዛ ኣእትው=የተገዛውን ወደ ቤት መዝግብ|መግቢ ሎሚ=የዛሬ ምግብ|ጸዓት=ኃይል|ስብሒ=ስብ|ዘይተሓሰበ (ምሉእ ኣይኮነን)=ያልተሰላ (ያልተሟላ)|ፋይበር ንምውሳኽ ኣትክልቲ ወስኽ።=ፋይበር ለመጨመር አትክልት ጨምር።|ፕሮቲን ንምውሳኽ ጥረታት ወስኽ።=ፕሮቲን ለመጨመር ጥራጥሬ ጨምር።|ግምት እዩ፣ ናይ ሕክምና ምኽሪ ኣይኮነን።=ግምት ነው፤ የሕክምና ምክር አይደለም።|ዝፈትዎ=የምወዳቸው|ዝተኸሸነ=የተበሰሉ|ሕጂ ምብሳል=አሁን ማብሰል|ስጋን ጸባን የብሉን=ስጋና ወተት የለውም|ስጋ ወይ ደርሆ=ስጋ ወይ ዶሮ|ብዘይ እንስሳ=ያለ እንስሳ|ዘለካ መጠን ጽሓፍ (0፦ የብለይን)=ያለህን መጠን ጻፍ (0፦ የለኝም)|ኣረጋግጽ=አረጋግጥ|ዘሎ=ያለ|ዝጎደለ=የጎደለ|ዘይተረጋገጸ=ያልተረጋገጠ|ናብ ዕዳጋ ወስኽ=ወደ ግዢ ጨምር|ኩሉ ኣሎ=ሁሉም አለ|ጠርሙዝ=ጠርሙስ|ታኒካ=ቆርቆሮ|ግዜ ዕዳጋ=የግዢ ጊዜ|ኣቐምጥ=አስቀምጥ|መዘኻኸሪ ኣብ Android መተግበሪ ጥራይ ይሰርሕ።=ማስታወሻ በAndroid መተግበሪያ ብቻ ይሠራል።|ፍቓድ መዘኻኸሪ ኣይተውሃበን። ብስልኪ Settings ኣፍቅድ።=የማስታወሻ ፈቃድ አልተሰጠም። በስልኩ Settings ፍቀድ።|ዝመጽእ መዓልትን ሰዓትን ምረጽ።=የወደፊት ቀንና ሰዓት ምረጥ።|ሓደ ነገር ምረጽ።=አንድ ነገር ምረጥ።|ሕጂ ዘብስሎ=አሁን የማበስለው|ቁሩብ ተሪፉ=ትንሽ ቀርቷል|ዕዳጋ የድልዮ=ግዢ ያስፈልገዋል|መጠኑ ኣረጋግጽ=መጠኑን አረጋግጥ|ወዲእካ ዶ? እንታይ ተጠቒምካ?=ጨረስክ? ምን ተጠቀምክ?|ከም ኣሰራርሓ=እንደ አሠራሩ|ዝተጠቐምካ=የተጠቀምከው|ዝተበላሸወ=የተበላሸ|ዝተረፈ=የቀረ|ተወሳኺ መግቢ=ተጨማሪ ምግብ|ተወሳኺ=ተጨማሪ|ኣይተረኽበን=አልተገኘም|እቲ ኣብ መደብ ዘሎ=በእቅድ ውስጥ ያለው|ኣብ ሓደ ክንደይ?=አንዱ ውስጥ ስንት?|ተኸሺኑ=ተበስሏል|ኣብነት መጠን እዩ፣ ናይ ድኳን ኣይኮነን።=የምሳሌ መጠን ነው፣ የሱቅ አይደለም።`.split('|').map(p=>p.split('=')));
+const RX=new RegExp(Object.keys(AM).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
+const tr=s=>L=='am'?s.replace(RX,m=>AM[m]):s;
+const voice=()=>window.speechSynthesis?.getVoices().find(v=>v.lang.startsWith('am'));
+const planView=()=>'ሰኑይ,ሰሉስ,ረቡዕ,ሓሙስ,ዓርቢ,ቀዳም,ሰንበት'.split(',').map((d,i)=>`<h3>${d}</h3>`+['ቁርሲ','ምሳሕ','ድራር'].map((m,j)=>`<label class="row">${m}<select data-s="${i}-${j}" style="flex:3;font:inherit"><option value="">–</option>${R.map((x,k)=>`<option value="${k}" ${plan[i+'-'+j]===String(k)?'selected':''}>${x.n}</option>`).join('')}</select></label>`).join('')).join('')+`<div class="row">${btn('week','🛒 ናይ ሰሙን ዝርዝር ግበር','go')}</div>`;
+// ሓሳብ: ml፣ g፣ ፈረ፣ ኩባያ በበይኑ ይደመሩ። 1 ማንካ መግቢ=15 ml፣ 1 ማንካ ሻሂ=5 ml
+const BASE={ml:['ml',1],l:['ml',1000],g:['g',1],kg:['g',1000],'ማንካ መግቢ':['ml',15],'ማንካ ሻሂ':['ml',5],'ሊትሮ':['ml',1000],'ግራም':['g',1],'ፍረ':['ፍረ',1],'ኩባያ':['ኩባያ',1]};
+const amounts=(list,f=1)=>{const sum={},other=[];list.forEach(t=>{const m=/^(\d*)([¼½¾]?|\.\d+) (.+)$/.exec(t||''),b=m&&BASE[m[3]];if(!b){other.push(t);return}const num=m[2][0]=='.'?+(m[1]+m[2]):(+m[1]||0)+(FR[m[2]]||0);sum[b[0]]=(sum[b[0]]||0)+num*b[1]*f});return{sum,other}};
+const total=(list,f=1)=>{const{sum,other}=amounts(list,f),n=x=>Math.round(x*100)/100;return[...Object.entries(sum).map(([u,x])=>x>=1000&&(u=='ml'||u=='g')?n(x/1000)+(u=='ml'?' l':' kg'):n(x)+' '+u),...other].join('፣ ')};
+const qty=o=>o.e??total(Object.values(o.a));
+const weekView=()=>{const days='ሰኑይ,ሰሉስ,ረቡዕ,ሓሙስ,ዓርቢ,ቀዳም,ሰንበት'.split(','),cell='style="border:1px solid #e6a817;padding:4px;overflow-wrap:anywhere"',need_={};let any=false;
+const rows=days.map((d,i)=>`<tr><th ${cell}>${d}</th>${[0,1,2].map(j=>{const c=R[plan[i+'-'+j]||-1];if(c&&!done_(i+'-'+j)){any=true;need(c).forEach(k=>(need_[k]||=[]).push(total([Q[c.n][k]],(mserv[i+'-'+j]||S)/4)))}return`<td ${cell}>${c?c.e+' '+c.n:'–'}</td>`}).join('')}</tr>`).join('');
+if(!any)return'';
+return`<table style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:13px"><tr><th ${cell}></th><th ${cell}>ቁርሲ</th><th ${cell}>ምሳሕ</th><th ${cell}>ድራር</th></tr>${rows}</table><h3>🧺</h3><table style="width:100%;border-collapse:collapse">${Object.entries(need_).map(([k,l])=>`<tr><td ${cell}>${I[k].e} ${I[k].n}</td><td ${cell}><b>${total(l)}</b> ${have.has(k)?'✅':''}</td></tr>`).join('')}</table>`};
+let inv={},pk='std';
+try{inv=JSON.parse(localStorage.getItem('inv'))||{};pk=localStorage.getItem('pk')||'std';const o=localStorage.getItem('shop');if(o&&!localStorage.getItem('shop_backup'))localStorage.setItem('shop_backup',o)}catch(e){}
+const syncWeek=()=>{for(const k in shop){const o=shop[k];for(const s in o.a)if(s[0]=='@')delete o.a[s];if(!Object.keys(o.a).length&&o.e==null){o.old=1}}
+Object.entries(plan).forEach(([s,i])=>{const c=R[i||-1];if(c&&!done_(s))need(c).forEach(k=>{const o=shop[k]||={a:{}};o.a['@'+s]=total([Q[c.n][k]],(mserv[s]||S)/4);delete o.old})});
+for(const k in shop)if(shop[k].old)delete shop[k];save()};
+const pack=(k,u,x)=>{if(u!='ml'&&u!='g')return Math.ceil(x-.001);if(pk=='min')return Math.ceil(x/10)*10;const sp=CAT['🌶️ ቅመማት'].split(' ').includes(k),z=sp?[50,100,250,500]:pk=='big'?[1000,2000,5000]:[250,500,1000];return z.find(s=>s>=x)||Math.ceil(x/1000)*1000};
+const lines=k=>{const o=shop[k],{sum,other}=amounts(o.e!=null?[o.e]:Object.values(o.a));return[...Object.entries(sum).map(([u,x])=>{const home=+inv[k+'|'+u]||0,buy=Math.max(0,x-home);return{u,x,home,buy,pack:buy?pack(k,u,buy):0}}),...other.map(t=>({t}))]};
+const show=(x,u)=>total([Math.round(x*100)/100+' '+u])||'0 '+u;
+const sig=k=>lines(k).map(l=>l.t||l.u+l.x).join();
+const bought=k=>shop[k].d&&(!shop[k].dq||shop[k].dq==sig(k));
+const toBuy=k=>lines(k).filter(l=>l.t||l.buy).map(l=>l.t||show(l.pack,l.u)).join('፣ ');
+const shopView=()=>{const keys=Object.keys(shop),done=[];if(!keys.length)return'<p class="big">🧺 ዝርዝር ባዶ እዩ። ካብ ሓደ መግቢ ወስኽ።</p>';
+const cats=[];const out=`<div class="row">${[['min','ውሑድ ብኽነት'],['std','ንቡር መጠን'],['big','ዓቢ መጠን']].map(([p,n])=>btn('pk:'+p,n,pk==p?'on':'')).join('')}</div><div class="row" style="flex-wrap:wrap">%C%</div>`+Object.entries({...CAT,'🫙 ካልእ':''}).map(([c,l])=>{const g=keys.filter(k=>l?l.split(' ').includes(k):!done.includes(k));done.push(...g);if(g.length)cats.push(c);return g.length&&cats.length-1==sc?g.map(k=>{const week=Object.keys(shop[k].a).some(s=>s[0]=='@');return`<div style="border-bottom:2px solid #e6a81766;padding:6px 0"><div class="row" style="align-items:center">${btn('d:'+k,bought(k)?'✅':'⬜')}<b style="flex:5">${I[k].e} ${I[k].n}</b>${week?'':btn('x:'+k,'✕')}</div>${lines(k).map(l=>l.t?`<p>${l.t.replace(/</g,'')}</p>`:`<div>ዘድሊ ${show(l.x,l.u)} · ኣብ ገዛ <input type="number" min="0" inputmode="decimal" data-h="${k}|${l.u}" value="${l.home||''}" style="width:72px;font:inherit"> ${l.u}${have.has(k)&&!l.home?' ❓':''}<br>${l.buy?`<b>🛒 ግዛእ ${show(l.pack,l.u)}</b> (${show(l.buy,l.u)})`:'✅ ይኣክል'}</div>`).join('')}</div>`}).join(''):''}).join('')+`<div class="row">${btn('stock','🏠 ዝተገዝአ ናብ ገዛ ኣእትው')}${btn('copy','📤 ኣካፍል','go')}</div>${txt?`<textarea readonly rows="8" style="width:100%;font:inherit" onfocus="this.select()">${txt}</textarea>`:''}`;if(cats.length&&sc>=cats.length){sc=0;return shopView()}return out.replace('%C%',cats.map((c,i)=>btn('sc:'+i,c,i==sc?'on':'')).join(''))};
+// ኣማራጺ (ግዴታ ዘይኮነ) ነገራት
+const O={'ጸብሒ ደርሆ':'le eg','ጸብሒ ስጋ':'to','ጸብሒ ብርስን':'gi','ኣሊጫ ዓተር':'gi tu','ኣሊጫ ኣትክልቲ':'tu','ሓምሊ':'gi','ፋጆሊ':'to','ሰላጣ ኮሚደረ':'cl','ጥብሲ':'ro cl','ፉል':'cl br','ፍትፍት':'to','ጋዓት':'yo','ሕምባሻ':'hl','ቡን':'su'};
+const opt=(r,k)=>(O[r.n]||'').split(' ').includes(k);
+const sub=(r,k)=>k=='nk'&&['ፍትፍት','ቅጫ ፍትፍት','ጥብሲ'].includes(r.n)&&have.has('oil');
+const need=r=>r.i.filter(k=>!opt(r,k)),miss=r=>need(r).filter(k=>!have.has(k)&&!sub(r,k));
+const pct=r=>Math.round(100*(1-miss(r).length/need(r).length));
+const has=(r,s)=>s.split(' ').some(k=>r.i.includes(k));
+const FL={fav:['⭐',r=>fav.includes(r.n)],rec:['🕘',r=>recent.includes(r.n)],all:['ኩሉ',r=>1],fast:['🌱 ጾም (ብዘይ እንስሳ)',r=>!has(r,'ch be eg nk yo mk')],veg:['🥕 ብዘይ ስጋ',r=>!has(r,'ch be')],meat:['🥩 ስጋ',r=>has(r,'ch be')],ch:['🐔 ደርሆ',r=>has(r,'ch')],am:['🌅 ቁርሲ',r=>['ፉል','ፍትፍት','ቅጫ ፍትፍት','ጋዓት'].includes(r.n)],fastc:['⚡ ቅልጡፍ',r=>r.m<=30]};
+const CAT={'🥬 ኣትክልቲ':'on ga to cab po ca gr fa cl gi le','🥩 ስጋ':'ch be','🌾 እኽሊ':'in fl tf br','🫘 ጥረታት':'shiro li pe fu','🌶️ ቅመማት':'bb tu ro mi hl sa','🥛 ጸባን እንቋቍሖን':'nk yo mk eg'};
+const FR={'¼':.25,'½':.5,'¾':.75};
+const num=t=>(parseInt(t)||0)+(FR[t.slice(-1)]||0);
+const fmt=x=>{if(x>=20)return Math.round(x);x=Math.max(.25,Math.round(x*4)/4);return(Math.floor(x)||'')+(['','¼','½','¾'][(x%1)*4])};
+const scale=s=>(s||'').replace(/(\d*[¼½¾]|\d+)(?= (ኩባያ|ማንካ|ንእሽቶ|ፍረ|ግራም|ሊትሮ|ማይ))/g,t=>fmt(num(t)*S/4));
+const picks=()=>{const all=[...new Set([...ALL,'oil'])],names=Object.keys(CAT),used=Object.values(CAT).join(' ').split(' ');const grp=i=>all.filter(k=>i<names.length?CAT[names[i]].split(' ').includes(k):!used.includes(k));const grid=g=>`<div class="grid">${g.map(k=>btn('i:'+k,item(k)+(have.has(k)?' ✓':''),have.has(k)?'on':'')).join('')}</div>`;
+if(q)return grid(all.filter(k=>tr(I[k].n).includes(q)));
+if(pcat<0)return`<div class="two">${[...names,'🫙 ካልእ'].map((c,i)=>btn('cat:'+i,c+' '+(grp(i).filter(k=>have.has(k)).length||''),'tile')).join('')}</div>`;
+return`<div class="row">${btn('cat:-1','⬅️')}</div>`+grid(grp(pcat))};
+const info=r=>{const a=[has(r,'nk yo mk')&&'ጸባ',has(r,'eg')&&'እንቋቍሖ',has(r,'fl br')&&'ግሉተን'].filter(Boolean);return`<p>⚠️ ኣለርጂ፦ ${a.join('፣ ')||'ኣብ ጥቕላል ዘሎ ጽሑፍ ኣረጋግጽ'}</p><p>🧼 ኢድካ ሕጸብ። ጥረን ብሱልን ፈላሊ።</p>${has(r,'ch be')?'<p>🌡️ ደርሆን ዝተኸትፈ ስጋን፦ ውሽጡ 70°C ን2 ደቒቕ ይብሰል።</p>':''}${r.n=='ቡን'?'':'<p>🧊 ዝተረፈ ኣብ ውሽጢ 2 ሰዓት ኣብ ፍሪጅ ኣእትዎ፤ ክትምገቦ ከለኻ ብደንቢ ኣውዒ።</p>'}`};
+const time=r=>'⏱️ '+r.m+' ደቒቕ'+(r.n=='እንጀራ'?' + 2–3 መዓልቲ':'');
+const btn=(a,h,c='')=>`<button data-a="${a}" class="${c}">${h}</button>`;
+const item=k=>`${img('i-'+k,`<span class="e">${I[k].e}</span>`)}${I[k].n}`;
+// USDA National Nutrient Database, SR28: [NDB, [kcal,protein,carb,fat,fibre] per 100 g, grams per unit]
+const NUT={"on":["11282",[40.0,1.1,9.34,0.1,1.7],{"g":1,"ፍረ":110.0}],"ga":["11215",[149.0,6.36,33.06,0.5,2.1],{"g":1,"ፍረ":3.0}],"to":["11529",[18.0,0.88,3.89,0.2,1.2],{"g":1,"ፍረ":123.0}],"eg":["01123",[143.0,12.56,0.72,9.51,0.0],{"g":1,"ፍረ":50.0}],"le":["09150",[29.0,1.1,9.32,0.3,2.8],{"g":1,"ፍረ":58.0}],"po":["11352",[77.0,2.05,17.49,0.09,2.1],{"g":1,"ፍረ":213.0}],"ca":["11124",[41.0,0.93,9.58,0.24,2.8],{"g":1,"ፍረ":61.0}],"cl":["11670",[40.0,2.0,9.46,0.2,1.5],{"g":1,"ፍረ":45.0}],"li":["16069",[352.0,24.63,63.35,1.06,10.7],{"g":1,"ኩባያ":192.0}],"pe":["16085",[352.0,23.82,63.74,1.16,25.5],{"g":1,"ኩባያ":197.0}],"fu":["16053",[110.0,7.6,19.65,0.4,5.4],{"g":1,"ኩባያ":170.0}],"fl":["20080",[340.0,13.21,71.97,2.5,10.7],{"g":1,"ኩባያ":120.0}],"tf":["20142",[367.0,13.3,73.13,2.38,8.0],{"g":1,"ኩባያ":193.0}],"yo":["01116",[61.0,3.47,4.66,3.25,0.0],{"g":1,"ኩባያ":245.0}],"su":["19335",[387.0,0.0,99.98,0.0,0.0],{"g":1,"ml":0.84,"ኩባያ":200.0}],"oil":["04506",[884.0,0.0,0.0,100.0,0.0],{"g":1,"ml":0.9067}],"nk":["01003",[876.0,0.28,0.0,99.48,0.0],{"g":1,"ml":0.8533}],"gi":["11216",[80.0,1.82,17.77,0.75,2.0],{"g":1,"ml":0.4}],"tu":["02043",[312.0,9.68,67.14,3.25,22.7],{"g":1,"ml":0.6}],"ro":["02036",[331.0,4.88,64.06,15.22,42.6],{"g":1,"ml":0.24}],"ye":["18375",[325.0,40.44,41.22,7.61,26.9],{"g":1,"ml":0.8}],"hl":["02006",[311.0,10.76,68.47,6.7,28.0],{"g":1,"ml":0.4}],"mk":["01077",[61.0,3.15,4.8,3.25,0.0],{"g":1,"ml":1.0313}],"cab":["11109",[25.0,1.28,5.8,0.1,2.5],{"g":1}],"gr":["11161",[32.0,3.02,5.42,0.61,4.0],{"g":1}],"fa":["11052",[31.0,1.83,6.97,0.22,2.7],{"g":1}],"be":["23354",[121.0,23.59,0.0,2.94,0.0],{"g":1}],"ch":["05011",[119.0,21.39,0.0,3.08,0.0],{"g":1}]};
+const nutri=(r,n)=>{const t=[0,0,0,0,0],no=[];need(r).forEach(k=>{const d=NUT[k],{sum,other}=amounts([Q[r.n][k]],n/4);let bad=!d||other.length>0;Object.entries(sum).forEach(([u,x])=>{if(!d||!d[2][u]||d[1].includes(null)){bad=true;return}d[1].forEach((v,i)=>t[i]+=v*x*d[2][u]/100)});if(bad)no.push(k)});return{t,no}};
+const nutView=(r,n)=>{const{t,no}=nutri(r,n),cell='style="border:1px solid #e6a817;padding:6px"';return`<table style="width:100%;border-collapse:collapse"><tr><th ${cell}></th><th ${cell}>👤 1</th><th ${cell}>🍲 ${n}</th></tr>${[['🔥 ጸዓት','kcal'],['💪 ፕሮቲን','g'],['🌾 ካርቦሃይድሬት','g'],['🫗 ስብሒ','g'],['🥦 ፋይበር','g']].map(([a,u],i)=>`<tr><td ${cell}>${a}</td><td ${cell}><b>${Math.round(t[i]/n)}</b> ${u}</td><td ${cell}>${Math.round(t[i])} ${u}</td></tr>`).join('')}</table>${no.length?`<p>⚠️ ዘይተሓሰበ (ምሉእ ኣይኮነን)፦ ${no.map(k=>I[k].e+' '+I[k].n).join('፣ ')}</p>`:`${t[4]/n<5?'<p>🥗 ፋይበር ንምውሳኽ ኣትክልቲ ወስኽ።</p>':''}${t[1]/n<15?'<p>🫘 ፕሮቲን ንምውሳኽ ጥረታት ወስኽ።</p>':''}`}<small>ግምት እዩ፣ ናይ ሕክምና ምኽሪ ኣይኮነን። USDA SR28</small>`};
+let km='',kc='',kr=null,kq={},ks={};
+// ምድባት መግቢ፦ ብከሻኒ ክረጋገጽ ኣለዎ
+const BF=['ፉል','ፍትፍት','ቅጫ ፍትፍት','ጋዓት'],NOTMEAL=['ኣጅቦ','ሕምባሻ','እንጀራ','ቡን'];
+const UN={g:['g',1,'g'],kg:['g',1000,'kg'],ml:['ml',1,'ml'],l:['ml',1000,'l'],pc:['ፍረ',1,'ፍረ'],tbsp:['ml',15,'ማንካ መግቢ'],tsp:['ml',5,'ማንካ ሻሂ'],cup:['ኩባያ',1,'ኩባያ'],pkt:['pkt',1,'ፓኬት'],btl:['btl',1,'ጠርሙዝ'],can:['can',1,'ታኒካ']};
+const needOf=k=>amounts([Q[kr.n][k]],S/4).sum;
+const check=k=>{const [u,x]=Object.entries(needOf(k))[0]||[],a=kq[k];if(!a||a.q==='')return{s:'unk',u,x};let d=UN[a.u];if(+a.q===0)return{s:'miss',u,x,m:x};if(['pkt','btl','can'].includes(a.u)&&+a.size>0&&(u=='g'||u=='ml'))d=[u,+a.size];if(d[0]!=u)return{s:'unk',u,x};const m=x-a.q*d[1];return{s:m>.001?'miss':'ok',u,x,m}};
+function cookNow(){
+const big=(a,t,c='')=>btn(a,t,'tile '+c),wide=x=>`<div style="display:grid;gap:12px">${x}</div>`;
+if(v=='k1')return`<p class="big">1/5</p>`+wide(big('km:am','<span class="e">🌅</span>ቁርሲ')+big('km:lu','<span class="e">☀️</span>ምሳሕ')+big('km:di','<span class="e">🌙</span>ድራር'));
+if(v=='k2')return`<p class="big">2/5</p>`+wide(big('kc:fast','<span class="e">🌱</span>ጾም<br><small>ስጋን ጸባን የብሉን</small>')+big('kc:meat','<span class="e">🍗</span>ስጋ<br><small>ስጋ ወይ ደርሆ</small>'));
+if(v=='k3'){const l=R.map((r,i)=>({r,i})).filter(({r})=>!NOTMEAL.includes(r.n)&&BF.includes(r.n)==(km=='am')&&FL[kc][1](r));return`<p class="big">3/5</p><div class="two">${l.map(({r,i})=>btn('kd:'+i,`${dish(r)}<b>${r.n}</b><br><small>${time(r)}<br>${r.i.map(k=>I[k].e).join('')}</small>`)).join('')||'<p>–</p>'}</div>`}
+if(v=='k4')return`<p class="big">4/5 ${kr.e} ${kr.n}</p><div class="row">${[1,2,4,6,8].map(x=>btn('sv:'+x,'👥'+x,S==x?'on':'')).join('')}</div><p>ዘለካ መጠን ጽሓፍ (0፦ የብለይን)</p>${kr.i.map(k=>{const a=kq[k]||{q:'',u:'g'};return`<div class="row" style="align-items:center"><div style="flex:3">${I[k].e} ${I[k].n}<br><small>${scale(Q[kr.n][k])}${opt(kr,k)?' (ኣማራጺ)':''}</small></div><input type="number" min="0" inputmode="decimal" data-q="${k}" value="${a.q}" style="width:70px;font:inherit"><select data-u="${k}" style="font:inherit">${Object.entries(UN).map(([u,d])=>`<option value="${u}" ${a.u==u?'selected':''}>${d[2]}</option>`).join('')}</select></div>${['pkt','btl','can'].includes(a.u)?`<label class="row">ኣብ ሓደ ክንደይ? (${Object.keys(needOf(k))[0]||'g'})<input type="number" min="0" data-size="${k}" value="${a.size||''}" style="width:90px;font:inherit"></label>`:''}`}).join('')}<div class="row">${btn('kchk','✔️ ኣረጋግጽ','go')}</div>`;
+if(v=='k5'){const all=need(kr).map(k=>({k,...check(k)})),row=o=>btn('kt:'+o.k,`${ks[o.k]?'✅':'⬜'} ${I[o.k].e} ${I[o.k].n}<br><small>${show(o.s=='miss'?o.m:o.x,o.u)}</small>`,ks[o.k]?'on':''),g=(s,t)=>{const l=all.filter(o=>o.s==s);return l.length?`<h3>${t}</h3><div class="two">${l.map(row).join('')}</div>`:''},ok=all.filter(o=>o.s=='ok');
+return`<p class="big">5/5 ${kr.e} ${kr.n}</p>${ok.length?`<h3>✅ ዘሎ</h3><p>${ok.map(o=>I[o.k].e+' '+I[o.k].n).join('፣ ')}</p>`:''}${g('miss','🛒 ዝጎደለ')}${g('unk','❓ ዘይተረጋገጸ')}<div class="row">${all.some(o=>o.s!='ok')?planned(kr)?btn('kadd:same','📅 እቲ ኣብ መደብ ዘሎ','go')+btn('kadd:extra','➕ ተወሳኺ መግቢ'):btn('kadd','🛒 ናብ ዕዳጋ ወስኽ','go'):btn('r:'+R.indexOf(kr),'✅ ኩሉ ኣሎ ▶️','go')}</div>`}
+return''}
+// ካታሎግ፦ id,ትግርኛ,አማርኛ,English። ባዶ = ገና ዘይተረጋገጸ ስም (እንግሊዝኛ ይረአ)። ኩሎም ስማት ክረጋገጹ ኣለዎም።
+const CG=[['🌾','እኽሊ','እህል','g','tf,fl,in,br|wtf,ጻዕዳ ጣፍ,ነጭ ጤፍ,White teff|btf,ቀይሕ ጣፍ,ቀይ ጤፍ,Brown teff|bar,ስገም,ገብስ,Barley flour|sor,መሸላ,ማሽላ,Sorghum|mz,ዕፉን,በቆሎ,Maize flour|ric,ሩዝ,ሩዝ,Rice|oat,,አጃ,Oats|sem,,ሰሞሊና,Semolina|pas,ፓስታ,ፓስታ,Pasta|cou,ኩስኩስ,ኩስኩስ,Couscous'],
+['🫘','ጥረታት','ጥራጥሬ','g','shiro,li,pe,fu|bl,,ቡናማ ምስር,Brown lentils|yl,,ቢጫ ምስር,Yellow lentils|cp,ዓተር ሽምብራ,ሽምብራ,Chickpeas|wb,,ነጭ ቦሎቄ,White beans|kb,,ቀይ ቦሎቄ,Kidney beans|blb,,ጥቁር ቦሎቄ,Black beans|gp,,አረንጓዴ አተር,Green peas|soy,,አኩሪ አተር,Soybeans'],
+['🥬','ኣትክልቲ','አትክልት','pc','on,to,po,ca,ga,gi,cl,cab,gr,fa|won,ጻዕዳ ሽጉርቲ በጸላ,ነጭ ቀይ ሽንኩርት,White onions|gpp,,አረንጓዴ ፔፐር,Green peppers|rpp,,ቀይ ፔፐር,Red peppers|spi,,ስፒናች,Spinach|kal,,ኬል,Kale|chd,,ቆስጣ,Swiss chard|bee,,ቀይ ስር,Beetroot|egp,,ደበርጃን,Eggplant|zuc,,ዙኪኒ,Courgettes|pum,ዱባ,ዱባ,Pumpkin|okr,ባምያ,ባሚያ,Okra|cuc,,ኪያር,Cucumber|let,ሰላጣ,ሰላጣ,Lettuce|spo,,ስኳር ድንች,Sweet potatoes|cor,,ድንብላል ቅጠል,Fresh coriander|par,,ፐርስሊ,Parsley'],
+['🌶️','ቅመማት','ቅመሞች','g','bb,mi,tu,ro,hl,sa|mek,መኸለሻ,መከለሻ,Mekelesha|bpp,,ቁንዶ በርበሬ,Black pepper|wpp,,ነጭ በርበሬ,White pepper|cum,ከሙን,ከሙን,Cumin|cos,,የድንብላል ፍሬ,Coriander seeds|cin,ቀረፋ,ቀረፋ,Cinnamon|clv,ቅርንፉድ,ቅርንፉድ,Cloves|fen,ኣባዕኸ,አብሽ,Fenugreek|nig,,ጥቁር አዝሙድ,Nigella|ajw,,ነጭ አዝሙድ,Ajwain|pap,,ፓፕሪካ,Paprika|dch,,ደረቅ ቃሪያ,Dried chilli|gap,,የነጭ ሽንኩርት ዱቄት,Garlic powder|gip,,የዝንጅብል ዱቄት,Ginger powder'],
+['🥛','ዘይትን ጸባን','ዘይትና ወተት','ml','nk,oil,mk,yo|ghe,,ጊ,Ghee|but,ጠስሚ ፈረንጂ,ቅቤ (ለጋ),Butter|sfo,,የሱፍ ዘይት,Sunflower oil|olo,,የወይራ ዘይት,Olive oil|che,ፎርማጆ,አይብ (ፎርማጆ),Cheese|cre,,ክሬም,Cream|bum,,አሬራ,Buttermilk'],
+['🥩','ስጋን ዓሳን','ስጋና ዓሳ','g','be,ch|lam,ስጋ በጊዕ,የበግ ስጋ,Lamb|goa,ስጋ ጤል,የፍየል ስጋ,Goat|chb,,የዶሮ ደረት,Chicken breast|chl,,የዶሮ እግር,Chicken legs|min,,የተፈጨ ስጋ,Minced meat|bon,ዓጽሚ,አጥንት,Beef bones|fif,,የዓሳ ሙሌት,Fish fillets|fiw,ዓሳ,ዓሳ,Whole fish|tun,,ቱና,Tuna|sar,,ሳርዲን,Sardines'],
+['🍌','ፍረታት','ፍራፍሬ','pc','le|ban,ባናና,ሙዝ,Bananas|app,,ፖም,Apples|ora,ኣራንሺ,ብርቱካን,Oranges|lim,,ኖራ,Limes|avo,ኣቮካዶ,አቮካዶ,Avocados|man,ማንጎ,ማንጎ,Mangoes|ppy,ፓፓዮ,ፓፓያ,Papayas|grp,ወይኒ,ወይን,Grapes|dat,ተምሪ,ተምር,Dates|wml,,ሐብሐብ,Watermelon|pin,,አናናስ,Pineapple'],
+['🍳','ቁርስን መጋገርን','ቁርስና መጋገር','g','eg,ye|hon,መዓር,ማር,Honey|pnb,,የለውዝ ቅቤ,Peanut butter|jam,ማርመላታ,ማርማላታ,Jam|pit,,ፒታ ዳቦ,Pita bread|cer,,ሲሪያል,Cereal|bpw,,ቤኪንግ ፓውደር,Baking powder|bso,,ቤኪንግ ሶዳ,Baking soda'],
+['☕','ቡንን መስተን','ቡናና መጠጥ','g','co,su|tea,ሻሂ,ሻይ,Tea|btea,,ጥቁር ሻይ,Black tea'],
+['🥫','ካልእ','ሌላ','g','|tpa,,የቲማቲም ድልህ,Tomato paste|ctm,,የቆርቆሮ ቲማቲም,Canned tomatoes|ccm,,የኮኮናት ወተት,Coconut milk|stc,,ማጊ,Stock cubes|vin,ኣቸቶ,ኮምጣጤ,Vinegar|mus,,ሰናፍጭ,Mustard|may,,ማዮኔዝ,Mayonnaise|soys,,የአኩሪ አተር ሶስ,Soy sauce|lej,,የሎሚ ጭማቂ,Lemon juice|ses,ሰሊጥ,ሰሊጥ,Sesame seeds|pnt,ፉል ሱዳን,ኦቾሎኒ,Peanuts|alm,,ለውዝ (አልመንድ),Almonds|rai,,ዘቢብ,Raisins'],
+['🕯️','ንስነ-ስርዓት (ዘይብላዕ)','ለስነ-ስርዓት (የማይበላ)','g','|fra,ዕጣን,ዕጣን,Frankincense']];
+const EN={tf:'Teff',fl:'Wheat flour',in:'Injera',br:'Bread',shiro:'Shiro powder',li:'Red lentils',pe:'Split peas',fu:'Fava beans',on:'Onions',to:'Tomatoes',po:'Potatoes',ca:'Carrots',ga:'Garlic',gi:'Ginger',cl:'Green chillies',cab:'Cabbage',gr:'Greens',fa:'Green beans',bb:'Berbere',mi:'Mitmita',tu:'Turmeric',ro:'Rosemary',hl:'Cardamom',sa:'Salt',nk:'Niter kibbeh',oil:'Vegetable oil',mk:'Milk',yo:'Yoghurt',be:'Beef',ch:'Chicken',le:'Lemons',eg:'Eggs',ye:'Yeast',co:'Coffee beans',su:'Sugar'};
+const CI=[];CG.forEach((c,g)=>c[4].split('|').forEach((p,j)=>{if(!j){p&&p.split(',').forEach(id=>CI.push({id,g}));return}const [id,ti,am,en]=p.split(',');EN[id]=en;I[id]={e:c[0],get n(){return (L=='am'?am:ti)||en},all:[ti,am]};CI.push({id,g})}));
+let cg=0,gq='',mine=[];try{mine=JSON.parse(localStorage.getItem('mine'))||[]}catch(e){}
+const addMine=m=>{I[m.id]={e:CG[m.g][0],n:m.n};EN[m.id]=m.n;CI.push({id:m.id,g:m.g})};mine.forEach(addMine);
+const names=k=>[I[k].n,tr(I[k].n),EN[k],...(I[k].all||[])].filter(Boolean).map(s=>s.toLowerCase());
+const gUnit={'ፍረ':'pc','ኩባያ':'cup'};
+const gList=()=>CI.filter(o=>gq?names(o.id).some(s=>s.includes(gq.toLowerCase())):o.g==cg).map(({id:k})=>{const key=Object.keys(inv).find(x=>x.split('|')[0]==k),cu=key?.split('|')[1],u=cu?gUnit[cu]||cu:CG[CI.find(o=>o.id==k).g][3];return`<div class="row" style="align-items:center"><div style="flex:3">${have.has(k)?'✅ ':''}${I[k].e} ${I[k].n}<br><small>${EN[k]||''}</small></div><input type="number" min="0" inputmode="decimal" data-g="${k}" value="${key?inv[key]:''}" style="width:72px;font:inherit"><select data-gu="${k}" style="font:inherit">${Object.entries(UN).map(([x,d])=>`<option value="${x}" ${u==x?'selected':''}>${d[2]}</option>`).join('')}</select></div>`}).join('')||'<p>–</p>';
+const gView=()=>`<input id="gq" placeholder="🔍 ድለ" value="${gq.replace(/["<]/g,'')}" style="width:100%;font:inherit;padding:10px;border-radius:14px"><div class="row" style="overflow-x:auto">${CG.map((c,i)=>btn('cg:'+i,c[0]+'<br><small>'+(L=='am'?c[2]:c[1])+'</small>',cg==i?'on':'')).join('')}</div><div id="glist">${gList()}</div><div class="row"><input id="newn" maxlength="40" placeholder="➕ ${L=='am'?'አዲስ ነገር':'ሓድሽ ነገር'}" style="flex:3;min-width:0;font:inherit">${btn('mine','➕','go')}</div>`;
+let sched=[],dr=null,note='';try{sched=JSON.parse(localStorage.getItem('sched'))||[]}catch(e){}
+const STORES=['Migros','Coop','Aldi Suisse','Lidl Suisse','Denner','Spar','Volg'];
+const safe=s=>String(s??'').replace(/[<>"&]/g,'');
+const LN=()=>window.Capacitor?.isNativePlatform?.()?window.Capacitor.Plugins?.LocalNotifications:null;
+const say=t=>{note=t;draw()};
+async function remind(s,on){const p=LN();if(!p)return say('🔕 መዘኻኸሪ ኣብ Android መተግበሪ ጥራይ ይሰርሕ።');
+try{await p.cancel({notifications:[{id:s.id}]});if(!on)return;
+let x=await p.checkPermissions();if(x.display!='granted')x=await p.requestPermissions();
+if(x.display!='granted')return say('🔕 ፍቓድ መዘኻኸሪ ኣይተውሃበን። ብስልኪ Settings ኣፍቅድ።');
+await p.schedule({notifications:[{id:s.id,title:'Winbaga Kitchen',body:tr('🛒 ግዜ ዕዳጋ፦ ')+s.store,schedule:{at:new Date(s.at),allowWhileIdle:true}}]});say('🔔 ✅')}catch(e){say('🔕 ⚠️')}}
+const draft=s=>{const items={};Object.keys(shop).filter(k=>!bought(k)&&toBuy(k)).forEach(k=>items[k]={on:!s,q:toBuy(k)});s?.items.forEach(i=>items[i.k]={on:true,q:i.q,done:i.done});return{id:s?.id||Math.floor(Date.now()/1000),store:s?.store||STORES[0],at:s?.at||'',items}};
+const nView=()=>`<div class="row" style="flex-wrap:wrap">${STORES.map((s,i)=>btn('st:'+i,s,dr.store==s?'on':'')).join('')}</div><input id="sat" type="datetime-local" value="${safe(dr.at)}" style="width:100%;font:inherit;padding:10px">${Object.entries(dr.items).map(([k,o])=>`<div class="row" style="align-items:center">${btn('si:'+k,o.on?'✅':'⬜')}<div style="flex:3">${I[k].e} ${I[k].n}</div><input data-sq="${k}" value="${safe(o.q)}" style="flex:3;min-width:0;font:inherit"></div>`).join('')||'<p>🧺 –</p>'}<div class="row">${btn('ssave','💾 ኣቐምጥ','go')}</div>`;
+const mView=()=>sched.slice().sort((a,b)=>a.at.localeCompare(b.at)).map(s=>`<div style="border:2px solid #e6a81766;border-radius:16px;padding:8px;margin:8px 0"><b>🏪 ${safe(s.store)}<br>📅 ${safe(s.at).replace('T',' ')}</b>${s.items.map((i,j)=>`<div class="row">${btn('done:'+s.id+'.'+j,(i.done?'✅ ':'⬜ ')+I[i.k].e+' '+I[i.k].n+' · '+safe(i.q))}</div>`).join('')}<div class="row">${btn('sedit:'+s.id,'✏️')}${btn('sbell:'+s.id,'🔔')}${btn('sdel:'+s.id,'🗑️')}</div></div>`).join('')||'<p class="big">🗓️ –</p>';
+let tab=-1;
+// ኩነታት ነገር፦ ok ዘሎ፣ ask መጠኑ ኣይተፈልጠን፣ no ዝጎደለ
+const state=(r,k)=>{const [u,x]=Object.entries(amounts([Q[r.n][k]],S/4).sum)[0]||[],q=inv[k+'|'+u];if(q!=null)return q>=x-.001?'ok':sub(r,k)?'ask':'no';if(have.has(k)||Object.keys(inv).some(i=>i.split('|')[0]==k))return'ask';return sub(r,k)?'ask':'no'};
+const rate=()=>R.map((r,i)=>{const l=need(r).map(k=>({k,s:state(r,k)})),no=l.filter(o=>o.s=='no'),ask=l.filter(o=>o.s=='ask');return{r,i,l,no,ask,g:!no.length?0:no.length<3?1:2}}).sort((a,b)=>a.no.length-b.no.length||a.ask.length-b.ask.length||a.r.m-b.r.m);
+const ico=l=>l.map(o=>I[o.k].e+' '+I[o.k].n).join('፣ ');
+const aView=()=>{const all=rate(),t=tab<0?Math.max(0,[0,1,2].findIndex(g=>all.some(o=>o.g==g))):tab;return`<div class="row">${['✅ ሕጂ','🟡 ቁሩብ ተሪፉ','🛒 ዕዳጋ የድልዮ'].map((n,g)=>btn('tab:'+g,n+' ('+all.filter(o=>o.g==g).length+')',t==g?'on':'')).join('')}</div>${all.filter(o=>o.g==t).map(o=>`<div style="border:2px solid #e6a81766;border-radius:16px;padding:10px;margin:8px 0">${dish(o.r)}<b>${o.r.n}</b><br><small>${time(o.r)} · 👥 ${S}</small>${o.l.some(x=>x.s=='ok')?`<br><small>✅ ${ico(o.l.filter(x=>x.s=='ok'))}</small>`:''}${o.ask.length?`<br><small>❓ መጠኑ ኣረጋግጽ፦ ${ico(o.ask)}</small>`:''}${o.no.length?`<br><small>🛒 ${ico(o.no)}</small>`:''}<div class="row">${btn('r:'+o.i,'📖')}${o.g?'':btn('gox:'+o.i,'▶️ ምኽሻን ጀምር','go')}</div></div>`).join('')||'<p class="big">–</p>'}`};
+let uq={};
+const r2=x=>Math.round(x*100)/100;
+const useRow=k=>{const [u,x]=Object.entries(amounts([Q[cur.n][k]],S/4).sum)[0]||[];return{k,u,x:r2(x),home:inv[k+'|'+u]}};
+const uView=()=>`<p class="big">${cur.e} ${cur.n}<br><small>ወዲእካ ዶ? እንታይ ተጠቒምካ?</small></p><div class="row">${btn('ufill','📋 ከም ኣሰራርሓ')}</div>${cur.i.map(k=>{const o=useRow(k),a=uq[k]||{},inp=(f,l)=>`<label style="flex:1">${l}<input type="number" min="0" step="any" inputmode="decimal" data-use="${k}|${f}" value="${a[f]??''}" style="width:100%;font:inherit"></label>`;return`<div style="border-bottom:2px solid #e6a81766;padding:6px 0"><b>${I[k].e} ${I[k].n}</b> <small>(${o.u}) 🏠 ${o.home==null?'❓':r2(o.home)}</small><div class="row" style="margin:4px 0;align-items:end">${inp('used','🍳 ዝተጠቐምካ')}${inp('bad','🗑️ ዝተበላሸወ')}${o.home==null?inp('left','🏠 ዝተረፈ'):''}${btn('ucart:'+k,a.cart?'🛒✅':'🛒')}</div></div>`}).join('')}<div class="row">${btn('usave','✔️ ኣረጋግጽ','go')}${btn('v:h','⏭️')}</div>`;
+const applyUse=()=>{cur.i.forEach(k=>{const o=useRow(k),a=uq[k]||{},used=+a.used||0,bad=+a.bad||0;if(!o.u)return;const key=k+'|'+o.u;let rem=null;
+if(o.home!=null){if(used||bad)rem=r2(Math.max(0,o.home-used-bad))}else if(a.left!=null&&a.left!=='')rem=+a.left;
+if(rem!=null){if(rem>0){inv[key]=rem;have.add(k)}else{delete inv[key];if(!Object.keys(inv).some(i=>i.split('|')[0]==k))have.delete(k)}}
+if(a.cart){const left=inv[key]||0,want=used+bad||o.x,s=shop[k]||={a:{}};s.a.restock=total([r2(left+want)+' '+o.u]);delete s.e;s.d=false}});
+keep('inv',JSON.stringify(inv));keep('have',JSON.stringify([...have]));save();uq={}};
+// ስእልታት፦ ፋይል ኣብ img/ ኣእቱ፣ ስሙ ኣብዚ ጽሓፍ። ንኣብነት 'shiro':'img/shiro.jpg' ወይ ነገር 'i-on':'img/i-on.jpg'
+const PHOTOS={};
+const SLUG='shiro,doro-wat,tsebhi-sga,birsen,alicha-ater,alicha-atkilt,hamli,fosolia,salata,tibs,kitfo,ful,fitfit,kitcha-fitfit,gaat,ajibo,himbasha,injera,bun'.split(',');
+const img=(k,alt)=>PHOTOS[k]?`<img src="${PHOTOS[k]}" loading="lazy" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block">`:alt;
+const dish=r=>img(SLUG[R.indexOf(r)],`<span style="display:block;border:2px dashed #e6a817;border-radius:14px;font-size:40px;padding:6px">${r.e}<small style="font-size:14px">📷</small></span>`);
+const planned=r=>Object.keys(plan).some(s=>plan[s]===String(R.indexOf(r))&&!done_(s));
+let cooked={};try{cooked=JSON.parse(localStorage.getItem('cooked'))||{}}catch(e){}
+const done_=s=>cooked[s]!=null&&cooked[s]===plan[s];
+const slot=(j,m)=>{const s=day+'-'+j,c=R[plan[s]||-1],n=mserv[s]||S;return`<div style="border:2px solid #e6a81766;border-radius:16px;padding:8px;margin:8px 0"><div class="row" style="margin:0;align-items:center"><b>${c?c.e:'🍽️'} ${m}</b><select data-s="${s}" style="flex:3;font:inherit;padding:8px"><option value="">–</option>${R.map((x,k)=>`<option value="${k}" ${plan[s]===String(k)?'selected':''}>${x.n}</option>`).join('')}</select></div>${c&&done_(s)?btn('uncook:'+s,'✅ ተኸሺኑ ↩️'):''}${c?`<small>${time(c)} · 🔥 ${Math.round(nutri(c,n).t[0]/n)} kcal/👤${nutri(c,n).no.length?' ⚠️':''}</small><div class="row" style="margin:6px 0 0">${btn('dec:'+s,'➖')}<b style="text-align:center;align-self:center">👥 ${n}</b>${btn('inc:'+s,'➕')}${btn('cp:'+s,'📋')}${btn('mv:'+s,'↔️')}${btn('rm:'+s,'🗑️')}</div>`:''}${clip?`<div class="row" style="margin:6px 0 0">${btn('paste:'+s,'📥','go')}</div>`:''}</div>`};
+function draw(){
+syncWeek();
+document.getElementById('hd').style.display=v=='h'?'':'none';
+const tile=(a,e,t)=>btn(a,`<span class="e">${e}</span>${t}`,'tile');
+let h=v=='h'?'':`<div class="row">${btn('v:h','🏠')}${v=='r'||v=='c'?btn('v:l','🍲'):''}${v=='t'?btn('v:w','📅'):''}</div>`;
+if(v=='h'){h+=`<input id="find" placeholder="🔍 ድለ" style="width:100%;font:inherit;padding:12px;border-radius:14px"><div id="found" class="two" style="margin-top:8px"></div><div class="row">${btn('v:k1','👩🏾‍🍳 ሕጂ ምብሳል','go tile')}</div><div class="two">${tile('v:w','📅','መደብ')}${tile('v:s','🛒','ዕዳጋ')}${tile('v:p','🧺','ዘለኒ')}${tile('open:fav','⭐','ዝፈትዎ')}</div><div class="row">${btn('v:o','➕ ተወሳኺ')}${btn('lang','🌐 '+(L=='am'?'ትግርኛ':'አማርኛ'))}</div>`}
+if(v=='o'){const d=Math.floor(Date.now()/864e5)%R.length;h+=`<div class="two">${tile('open:all','🍲','መግብታት')}${tile('v:a','🍳','ሕጂ ዘብስሎ')}${tile('open:rec','🕘','ዝተኸሸነ')}${tile('r:'+d,R[d].e,'መግቢ ሎሚ')}</div>`}
+if(v=='p')h+=`<input id="q" placeholder="🔍 ድለ" value="${q.replace(/["<]/g,'')}" style="width:100%;font:inherit;padding:10px;border-radius:14px"><div id="picks">${picks()}</div><div class="row">${btn('v:g','📚')}${btn('clear','🗑️ ኣጽሪ')}${btn('v:l','🍲 ርኣይ','go')}</div>`;
+if(v=='l'){const list=R.map((r,k)=>({r,k,c:miss(r)})).filter(o=>FL[F][1](o.r)).sort((a,b)=>a.c.length-b.c.length||pct(b.r)-pct(a.r)),max=Math.max(1,Math.ceil(list.length/4));pg=Math.min(pg,max-1);
+h+=`<div class="row">${['all','fast','meat'].map(k=>btn('f:'+k,FL[k][0].replace(' (','<br><small>(').replace(')',')</small>'),F==k?'on':'')).join('')}</div><div class="row" style="overflow-x:auto">${Object.entries(FL).filter(([k])=>!['all','fast','meat'].includes(k)).map(([k,f])=>btn('f:'+k,f[0].replace(' ','<br>'),F==k?'on':'')).join('')}</div>${list.length?'':'<p class="big">🍽️ ኣይተረኽበን</p>'}<div class="two">${list.slice(pg*4,pg*4+4).map(({r,k,c})=>btn('r:'+k,`${dish(r)}<b>${fav.includes(r.n)?'⭐ ':''}${r.n}</b><br><small>⏱️ ${r.m}′ · ${pct(r)}%<br>${c.length?'🛒 '+c.map(x=>I[x].e).join(''):'✅ ድሉው'}</small>`)).join('')}</div><div class="row">${btn('pg:-1','⬅️')}<b style="text-align:center;align-self:center">${pg+1}/${max}</b>${btn('pg:1','➡️')}</div>`}
+if(v=='r')h+=`${dish(cur)}<p class="big">${cur.n}<br><small>${time(cur)}</small></p><div class="row">${btn('go','▶️ ምኽሻን ጀምር','go')}${btn('fav',fav.includes(cur.n)?'⭐':'☆')}</div><div class="row">${[1,2,4,6,8].map(x=>btn('sv:'+x,'👥'+x,S==x?'on':'')).join('')}</div><div class="row">${btn('rt:0','🧺',rt?'':'on')}${btn('rt:1','⚠️',rt==1?'on':'')}${btn('rt:2','📊',rt==2?'on':'')}</div>${rt==2?nutView(cur,S):rt?info(cur):`<div class="grid">${cur.i.map(k=>`<button class="${have.has(k)?'on':''}">${item(k)}<br><small>${scale(Q[cur.n][k])}${opt(cur,k)?' (ኣማራጺ)':''}</small><br>${have.has(k)?'✅':sub(cur,k)?'🫗 ብዘይቲ':'🛒'}</button>`).join('')}</div>${miss(cur).length?`<div class="row">${btn('add','🛒 ➕')}</div>`:''}`}`;
+if(v=='c'){const s=cur.s[n],last_=n==cur.s.length-1;h+=`<p class="big">${cur.e} ${cur.n}</p><div style="display:flex;gap:4px">${cur.s.map((_,i)=>`<i style="flex:1;height:10px;border-radius:5px;background:${i<=n?'var(--green)':'#8884'}"></i>`).join('')}</div><p class="big">${n+1} / ${cur.s.length}</p><div class="act">${A[s.a][0]}</div><p class="big" style="font-size:36px"><b>${A[s.a][1]}</b></p><div class="row">${s.g.map(k=>`<div class="big">${item(k)}${Q[cur.n][k]?`<br><small>≈ ${scale(Q[cur.n][k])}</small>`:''}</div>`).join('')}</div><p class="big" style="font-size:28px">${scale(s.d)}</p>${L=='am'&&voice()?`<div class="row">${btn('say','🔊')}</div>`:''}<div style="position:sticky;bottom:env(safe-area-inset-bottom,0px);background:var(--bg);padding:6px 0">${s.t?`<div class="row" style="align-items:center;margin:4px 0"><div class="ring" id="ring" style="--p:0%;width:92px;height:92px;margin:0;flex:none"><span id="clock" style="width:74px;height:74px">${s.t}′</span></div>${btn('t:'+s.t,'▶️','go')}${btn('tp','⏸️')}${btn('tr:'+s.t,'🔄')}</div>`:''}<div class="row" style="margin:4px 0;min-height:64px">${btn(n?'s:-1':'r:'+R.indexOf(cur),'⬅️')}<span style="flex:2;display:flex">${btn(last_?'v:u':'s:1',last_?'🎉 ተወዲኡ':'ቀጽል ➡️','go tile').replace('class="','style="flex:1;min-height:64px" class="')}</span></div></div>`}
+if(v=='s')h+=`<div class="row">${btn('snew','📅 ግዜ ዕዳጋ','go')}${btn('v:m','🗓️ '+sched.length)}</div>`+shopView();
+if(v=='w'){const days='ሰኑይ,ሰሉስ,ረቡዕ,ሓሙስ,ዓርቢ,ቀዳም,ሰንበት'.split(',');h+=`<div class="row" style="flex-wrap:wrap">${days.map((d,i)=>btn('day:'+i,d,day==i?'on':'')).join('')}</div>${['ቁርሲ','ምሳሕ','ድራር'].map((m,j)=>slot(j,m)).join('')}<div class="row">${btn('v:t','📊')}${btn('v:s','🛒','go')}</div>`}
+if(v=='t')h+=weekView()||'<p class="big">📅 –</p>';
+h+=cookNow();if(v=='s')h+='<p><small>📦 ኣብነት መጠን እዩ፣ ናይ ድኳን ኣይኮነን።</small></p>';if(v=='u')h+=uView();if(v=='a')h+=aView();if(v=='m')h+=`<div class="row">${btn('v:a','🍳 ሕጂ ዘብስሎ','go')}</div>`;if(v=='n'&&dr)h+=nView();if(v=='m')h+=mView();if(note&&(v=='n'||v=='m'))h+=`<p>${note}</p>`;if(v=='g')h+=gView();$.innerHTML=tr(h);after()}
+function after(){
+saveT();
+if(v!=last){last=v;window.history?.pushState?.({v,i:R.indexOf(cur),n},'')}
+if(v=='c'&&!lock)navigator.wakeLock?.request('screen').then(l=>{lock=l;l.onrelease=()=>lock=null;if(v!='c')l.release()}).catch(()=>{});
+if(v!='c'&&lock)lock.release().catch(()=>{});
+count()}
+window.history?.replaceState?.({v:'h'},'');
+try{const t=JSON.parse(localStorage.getItem('timer'));if(t&&R[t.tk.split(':')[0]]){({tk,end,len,rem,run}=t);if(run&&end<Date.now()){run=false;rem=0;tk=''}else if(run)tick=setInterval(count,500)}}catch(e){}
+document.onvisibilitychange=()=>{if(document.visibilityState!='visible')return;count();if(v=='c'&&!lock)after()};
+window.onpopstate=e=>{const s=e.state||{v:'h'};if(s.i>=0){cur=R[s.i];n=s.n||0}v=last=s.v;draw()};
+const saveT=()=>keep('timer',JSON.stringify(tk?{tk,end,len,rem,run}:null));
+const ping=on=>{const p=LN();if(!p)return;p.cancel({notifications:[{id:1}]}).then(async()=>{if(!on)return;const x=await p.requestPermissions();if(x.display=='granted')await p.schedule({notifications:[{id:1,title:'Winbaga Kitchen',body:'⏲️ '+tr(R[tk.split(':')[0]].n),schedule:{at:new Date(end),allowWhileIdle:true}}]})}).catch(()=>{})};
+function count(){const b=document.getElementById('tb');if(!tk){b.style.display='none';return}
+const s=Math.max(0,Math.ceil((run?end-Date.now():rem)/1000)),t=s?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'🔔',here=v=='c'&&tk==R.indexOf(cur)+':'+n,c=here&&document.getElementById('clock');
+if(c){c.textContent=t;document.getElementById('ring').style.setProperty('--p',100-s/len*100+'%')}
+b.style.display=here?'none':'block';b.style.bottom=v=='c'?'190px':'';b.textContent='⏲️ '+t;
+if(!s&&run){run=false;rem=0;clearInterval(tick);if(navigator.vibrate)navigator.vibrate([600,200,600]);if(audio){const o=audio.createOscillator();o.connect(audio.destination);o.frequency.value=880;o.start();o.stop(audio.currentTime+1.2)}}}
+document.getElementById('tb').onclick=()=>{const [i,s]=tk.split(':');cur=R[i];n=+s;v='c';if(!run&&!rem)tk='';draw()};
+$.onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const [a,x]=b.dataset.a.split(':');
+const key=R.indexOf(cur)+':'+n;
+if(a=='t'){if(key!=tk){clearInterval(tick);run=false;rem=0;tk=key}const AC=window.AudioContext;if(AC&&!audio)audio=new AC();audio?.resume();if(!run){const l=rem||x*1000*60;len=x*60;end=Date.now()+l;run=true;tick=setInterval(count,500);ping(true);saveT();count()}return}
+if(a=='tp'){if(run&&key==tk){rem=Math.max(0,end-Date.now());run=false;clearInterval(tick);ping(false);saveT()}return}
+if(a=='say'){const s=cur.s[n],u=new SpeechSynthesisUtterance(tr(A[s.a][1]+' '+s.g.map(k=>I[k].n).join('፣ ')+' '+scale(s.d)));u.voice=voice();u.lang='am-ET';speechSynthesis.speak(u);return}
+if(a=='tr'&&key==tk){clearInterval(tick);run=false;rem=0;tk='';ping(false)}
+if(a=='km'){km=x;v='k2'}
+if(a=='kc'){kc=x;v='k3'}
+if(a=='kd'){kr=R[x];kq={};kr.i.forEach(k=>{const u=Object.keys(needOf(k))[0],have_=inv[k+'|'+u];const id=u=='ፍረ'?'pc':u=='ኩባያ'?'cup':u;kq[k]={q:have_??'',u:id||'g'}});v='k4'}
+if(a=='kchk'){ks={};need(kr).forEach(k=>{const c=check(k);ks[k]=c.s=='miss';const d=kq[k];const f=d&&['pkt','btl','can'].includes(d.u)&&+d.size>0?+d.size:d&&UN[d.u][0]==c.u?UN[d.u][1]:0;if(d&&d.q!==''&&(f||+d.q===0))+d.q?inv[k+'|'+c.u]=d.q*f:delete inv[k+'|'+c.u]});keep('inv',JSON.stringify(inv));v='k5'}
+if(a=='kt')ks[x]=!ks[x];
+if(a=='kadd'){const picked=need(kr).filter(k=>ks[k]);if(x=='same'){for(const k in shop){delete shop[k].a['cook:'+kr.n];delete shop[k].a[kr.n]}v='s';sc=0}else if(picked.length){picked.forEach(k=>{const o=shop[k]||={a:{}};o.a['cook:'+kr.n]=total([Q[kr.n][k]],S/4);delete o.e;o.d=false});v='s';sc=0}}
+if(a=='cg'){cg=+x;gq=''}
+if(a=='mine'){const s=(document.getElementById('newn').value||'').replace(/[<>"&|]/g,'').trim();if(s){const old=CI.find(o=>names(o.id).includes(s.toLowerCase()));if(old){cg=old.g;gq=s}else{const m={id:'my'+Date.now(),g:cg,n:s};mine.push(m);addMine(m);keep('mine',JSON.stringify(mine));gq=''}}}
+if(a!='sbell')note='';
+const store=()=>keep('sched',JSON.stringify(sched));
+if(a=='snew'){dr=draft();v='n'}
+if(a=='sedit'){dr=draft(sched.find(s=>s.id==x));v='n'}
+if(a=='st')dr.store=STORES[x];
+if(a=='si')dr.items[x].on=!dr.items[x].on;
+if(a=='ssave'){const items=Object.entries(dr.items).filter(([k,o])=>o.on).map(([k,o])=>({k,q:o.q,done:!!o.done}));
+if(!dr.at||!(new Date(dr.at)>Date.now()))note='⚠️ ዝመጽእ መዓልትን ሰዓትን ምረጽ።';else if(!items.length)note='⚠️ ሓደ ነገር ምረጽ።';else{const s={id:dr.id,store:dr.store,at:dr.at,items};sched=[...sched.filter(o=>o.id!=s.id),s];store();v='m';remind(s,true)}}
+if(a=='sbell')remind(sched.find(s=>s.id==x),true);
+if(a=='sdel'){const s=sched.find(o=>o.id==x);sched=sched.filter(o=>o!=s);store();remind(s,false)}
+if(a=='done'){const [id,j]=x.split('.'),i=sched.find(s=>s.id==id).items[j];i.done=!i.done;store();if(shop[i.k]){shop[i.k].d=i.done;shop[i.k].dq=sig(i.k)}}
+if(a=='tab')tab=+x;
+if(a=='v')tab=-1;
+if(a=='gox'){cur=R[x];n=0;v='c';recent=[cur.n,...recent.filter(k=>k!=cur.n)].slice(0,8);keep('recent',JSON.stringify(recent))}
+if(a=='v'&&x=='u')uq={};
+if(a=='ufill')cur.i.forEach(k=>{if(!opt(cur,k))(uq[k]||={}).used=useRow(k).x});
+if(a=='ucart')(uq[x]||={}).cart=!uq[x].cart;
+if(a=='uncook')delete cooked[x];
+if(a=='rm')delete cooked[x];
+if(a=='usave'){applyUse();const s=Object.keys(plan).sort().find(s=>plan[s]===String(R.indexOf(cur))&&!done_(s));if(s)cooked[s]=plan[s];for(const k in shop){delete shop[k].a['cook:'+cur.n];delete shop[k].a[cur.n];if(!Object.keys(shop[k].a).length&&shop[k].e==null)delete shop[k]}save();v='h'}
+if(a=='open'){F=x;v='l';pg=0}
+if(a=='go'){recent=[cur.n,...recent.filter(k=>k!=cur.n)].slice(0,8);keep('recent',JSON.stringify(recent))}
+if(a=='cat')pcat=+x;
+if(a=='v'){q='';pcat=-1;sc=0}
+if(a=='f')pg=0;
+if(a=='pg')pg=Math.max(0,pg+ +x);
+if(a=='day')day=+x;
+if(a=='rt')rt=+x;
+if(a=='r')rt=0;
+if(a=='sc')sc=+x;
+if(a=='inc'||a=='dec')mserv[x]=Math.min(20,Math.max(1,(mserv[x]||S)+(a=='inc'?1:-1)));
+if(a=='cp'||a=='mv')clip={from:x,move:a=='mv'};
+if(a=='rm'){delete plan[x];delete mserv[x]}
+if(a=='paste'){const f=clip.from;if(f!=x){const was=done_(f);delete cooked[x];if(clip.move){delete cooked[f];if(was)cooked[x]=plan[f]}plan[x]=plan[f];mserv[x]=mserv[f]||S;if(clip.move){delete plan[f];delete mserv[f]}}clip=null}
+keep('cooked',JSON.stringify(cooked));keep('plan',JSON.stringify(plan));keep('mserv',JSON.stringify(mserv));
+if(navigator.vibrate)navigator.vibrate(10);
+if(a=='lang'){L=L=='am'?'ti':'am';keep('lang',L)}
+if(a=='fav'){fav=fav.includes(cur.n)?fav.filter(n=>n!=cur.n):[...fav,cur.n];keep('fav',JSON.stringify(fav))}
+if(a=='week')v='s';
+if(a=='pk'){pk=x;keep('pk',x)}
+if(a=='stock'){for(const k in shop)if(bought(k)){lines(k).forEach(l=>{if(l.pack)inv[k+'|'+l.u]=l.home+l.pack});shop[k].d=false;if(!Object.keys(shop[k].a).some(s=>s[0]=='@'))delete shop[k]}keep('inv',JSON.stringify(inv))}
+if(a=='add'&&planned(cur)){v='s';sc=0}
+if(a=='add'&&!planned(cur))miss(cur).forEach(k=>{const o=shop[k]||={a:{}};o.a[cur.n]=scale(Q[cur.n][k]);delete o.e;o.d=false});
+if(a=='d'){shop[x].d=!bought(x);shop[x].dq=sig(x)}
+if(a=='x')delete shop[x];
+if(a=='copy'){txt=tr(Object.keys(shop).filter(k=>!bought(k)&&toBuy(k)).map(k=>`- ${I[k].n}: ${toBuy(k)}`).join('\n'));if(navigator.share)navigator.share({text:txt}).catch(()=>{})}else txt='';
+save();
+if(a=='v')v=x;
+if(a=='f')F=x;
+if(a=='sv'){S=+x;keep('serv',S);draw();return}
+if(a=='clear'){have.clear();try{localStorage.removeItem('have')}catch(e){}}
+if(a=='i'){have.has(x)?have.delete(x):have.add(x);try{localStorage.setItem('have',JSON.stringify([...have]))}catch(e){}}
+if(a=='r'){cur=R[x];v='r'}
+if(a=='go'){v='c';n=0;clearInterval(tick)}
+if(a=='s'){n+=+x;clearInterval(tick)}
+draw();if(a!='i')scrollTo(0,0)};
+$.oninput=e=>{const k=e.target.dataset.k;if(k){shop[k].e=e.target.value;save();return}if(e.target.id=='find'){const s=e.target.value.trim();document.getElementById('found').innerHTML=s?tr(R.map((r,k)=>({r,k})).filter(o=>o.r.n.includes(s)||tr(o.r.n).includes(s)).slice(0,6).map(o=>btn('r:'+o.k,o.r.e+' '+o.r.n)).join(''))||tr('<p>🍽️ ኣይተረኽበን</p>'):'';return}
+if(e.target.dataset.use){const [k,f]=e.target.dataset.use.split('|');(uq[k]||={})[f]=e.target.value;return}
+if(e.target.id=='sat'){dr.at=e.target.value;return}
+if(e.target.dataset.sq){dr.items[e.target.dataset.sq].q=e.target.value;return}
+if(e.target.id=='gq'){gq=e.target.value.trim();document.getElementById('glist').innerHTML=tr(gList());return}
+if(e.target.id!='q')return;q=e.target.value;document.getElementById('picks').innerHTML=tr(picks())};
+$.onchange=e=>{const G=e.target.dataset,gk=G.g||G.gu;if(gk){const key=Object.keys(inv).find(x=>x.split('|')[0]==gk),row=e.target.parentNode,val=row.querySelector('input').value,d=UN[row.querySelector('select').value];for(const x of Object.keys(inv))if(x.split('|')[0]==gk)delete inv[x];if(+val>0){inv[gk+'|'+d[0]]=+val*d[1];have.add(gk)}else have.delete(gk);keep('inv',JSON.stringify(inv));keep('have',JSON.stringify([...have]));draw();return}const D=e.target.dataset,qk=D.q||D.u||D.size;if(qk){const o=kq[qk]||={q:'',u:'g'};if(D.size){o.size=e.target.value;return}if(D.q)o.q=e.target.value===''?'':Math.max(0,+e.target.value);else{o.u=e.target.value;draw()}return}const m=e.target.dataset.h;if(m){const x=Math.max(0,+e.target.value||0);x?inv[m]=x:delete inv[m];keep('inv',JSON.stringify(inv));draw();return}const s=e.target.dataset.s;if(s){plan[s]=e.target.value;keep('plan',JSON.stringify(plan));draw()}};
+draw();
+</script></body></html>
