@@ -1,0 +1,7 @@
+{
+  "appId": "com.winbaga.habeshaplay",
+  "appName": "Habesha Play",
+  "webDir": "dist",
+  "backgroundColor": "#0b2a66",
+  "android": { "allowMixedContent": false }
+}
