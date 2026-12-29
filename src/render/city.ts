@@ -137,11 +137,12 @@ function opera(k: Kit) {
   for (let i = 0; i < 5; i++) { const x = (i - 2) * 3.7; arch(k.paint, mul(f, pose(x, 0.6, 0.06)), 2.7, 5.2, 0.3, trim); arch(k.paint, mul(f, pose(x, 0.6, 0.12)), 2.1, 4.6, 0.32, '#5a4030'); arch(k.glass, mul(f, pose(x, 6.9, 0.08)), 1.5, 3, 0.3, '#ffffff'); if (i < 4) { k.stone.tube(0.32, 0.27, 5.3, mul(f, pose(x + 1.85, 0.5, 0.95)), '#efe3c9', 12); k.paint.box(0.8, 0.3, 0.8, mul(f, pose(x + 1.85, 5.9, 0.95)), trim); } } k.paint.box(w - 3, 0.35, 1.7, mul(f, pose(0, 6.15, 0.75)), trim);
   prism(k.wall, mul(f, pose(0, 11.1, -0.6)), w * 0.55, 2.2, 1.2, c); for (const s of [-1, 1]) for (let i = 0; i < 4; i++) windowAt(k, mul(m, pose(s * w / 2, 3 + (i % 2) * 5, -6 + Math.floor(i / 2) * 9, s * Math.PI / 2)), 1.2, 2, null, trim); for (let i = 0; i < 4; i++) k.stone.box(9 - i * 0.6, 0.16, 3.2 - i * 0.6, mul(f, pose(0, 0.08 + i * 0.13, 1.2)), '#cbbfa8');
 }
+/** Cinema Impero: the block is built here; its front is a real photo (see photoFronts and public/photos/CREDITS.txt). */
+export const CINEMA_FRONT = { w: 24, h: 24 * 828 / 1024 };
 function cinema(k: Kit) {
-  const L = LAND.cinema, m = at(L), c = '#a8412c', dark = '#7c2a1c', { w, d } = L, f = mul(m, pose(0, 0, d / 2)); k.wall.box(w, 12.4, d, mul(m, pose(0, 6.2, 0)), c, 5); k.wall.box(9, 15, d - 0.5, mul(m, pose(0, 7.5, 0.6)), c, 5); k.paint.box(w + 0.2, 0.3, d + 0.2, mul(m, pose(0, 12.4, 0)), '#e9d5b0');
-  // Tall lines of round lamps between narrow window strips.
-  for (const x of [-3, -1, 1, 3]) { k.paint.box(0.5, 9.6, 0.35, mul(f, pose(x, 9.3, 0.45)), dark); for (let i = 0; i < 15; i++) k.lamp.add(new THREE.SphereGeometry(0.17, 8, 6), mul(f, pose(x, 4.9 + i * 0.62, 0.68)), '#ffffff'); } for (const x of [-2, 0, 2]) k.glass.box(1.1, 8.4, 0.2, mul(f, pose(x, 9, 0.3)), '#ffffff'); for (const s of [-1, 1]) for (const y of [6.2, 9.4]) { k.paint.box(6, 0.2, 0.3, mul(f, pose(s * 8.2, y - 0.9, 0.1)), '#e9d5b0'); k.glass.box(5.6, 1.4, 0.14, mul(f, pose(s * 8.2, y, 0.05)), '#ffffff'); }
-  k.paint.box(17, 0.45, 2.6, mul(f, pose(0, 4.2, 1.3)), '#e9d5b0'); for (let i = 0; i < 17; i++) k.lamp.add(new THREE.SphereGeometry(0.1, 7, 5), mul(f, pose((i - 8) * 1, 3.94, 2.3)), '#ffffff'); for (let i = 0; i < 5; i++) { k.glass.box(2.2, 2.8, 0.14, mul(f, pose((i - 2) * 2.7, 1.6, 0.06)), '#ffffff'); k.paint.box(0.1, 2.8, 0.2, mul(f, pose((i - 2) * 2.7, 1.6, 0.08)), '#c9a24a'); } sign(k, 'CINEMA IMPERO', mul(f, pose(0, 5.05, 2.4)), 9.5, 1.1);
+  const L = LAND.cinema, m = at(L), c = '#a8412c', { w, d } = L, h = CINEMA_FRONT.h; k.wall.box(w, h, d, mul(m, pose(0, h / 2, 0)), c, 5); k.paint.box(w + 0.2, 0.3, d + 0.2, mul(m, pose(0, h, 0)), '#e9d5b0');
+  // The canopy over the doors stands out from the photo, so it throws a real shadow.
+  k.paint.box(w, 0.35, 2.2, mul(m, pose(0, h * (1 - 600 / 828), d / 2 + 1.1)), '#e3ddd0');
 }
 function tagliero(k: Kit) {
   const L = LAND.tagliero, m = at(L), c = '#e9dfc8', trim = '#b5503a', { w, d, wing } = L; k.wall.box(w, 6, d - w / 2, mul(m, pose(0, 3, -w / 4)), c, 5); k.wall.add(new THREE.CylinderGeometry(w / 2, w / 2, 6, 22, 1, false, -Math.PI / 2, Math.PI), mul(m, pose(0, 3, d / 2 - w / 2)), c); k.wall.box(w * 0.72, 4.4, d * 0.6, mul(m, pose(0, 8.2, -0.6)), c, 5); k.wall.add(new THREE.CylinderGeometry(w * 0.36, w * 0.36, 4.4, 18, 1, false, -Math.PI / 2, Math.PI), mul(m, pose(0, 8.2, d * 0.3 - 0.6)), c);
@@ -209,9 +210,16 @@ export class CityView {
     for (const n of Object.keys(k) as (keyof Kit)[]) { const m = new THREE.Mesh(k[n].build(), this.mats[n]); m.castShadow = q.shadows && !['pave', 'road', 'glass', 'lamp', 'sign'].includes(n); m.receiveShadow = true; this.group.add(m); }
     const p = palm(); for (const [g, m] of [[p.wood, this.mats.paint], [p.leaf, this.leaf]] as const) { const i = new THREE.InstancedMesh(g, m, PALMS.length); PALMS.forEach((o, n) => i.setMatrixAt(n, pose(o.x, KERB, o.z, n * 1.7, 0, 0, 0.88 + hash2(n, 3, 4) * 0.28))); i.castShadow = q.shadows; i.frustumCulled = false; this.group.add(i); }
     const bus = vehicle('bus', '#c0392b'); BUSES.forEach((o, i) => { const m = new THREE.Mesh(bus, this.mats.paint); m.position.set(o.x, KERB, o.z); m.rotation.y = o.rot + (i ? 0 : 0.03); m.castShadow = q.shadows; m.add(i ? busSigns(['Keren · Massawa', 'ከረን · ባጽዕ'], '2') : busSigns(['Adi Felema', 'ዓዲ ፈለማ'], '1')); this.group.add(m); }); this.stands(); scene.add(this.group); this.home = new HomeView(scene, q.shadows);
+    this.photoFronts();
     const front = roomOf('shop').d / 2 + 0.12, board = (t: Sign) => { const s: Kit = { ...k, sign: new Builder(), paint: new Builder() }; sign(s, t, pose(0, 3.02, front), 4.6, 0.82); const g = new THREE.Mesh(s.sign.build(), this.mats.sign), e = new THREE.Mesh(s.paint.build(), this.mats.paint); g.add(e); return g; }; this.shop = new ShopView(scene, q.shadows, { none: board('ንክራይ · TO LET'), grocery: board('ድኳን ኣስቤዛ · GROCERY'), cafe: board('ቤት ቡን · CAFE'), clothes: board('ክዳን · CLOTHES') });
   }
   /** The car stand and the casino: a canopy on the south pavement of Harnet Avenue, each with a coloured sign. */
+  /** Real photos on the fronts of landmarks. Loaded after the city appears; until then the plain wall shows. */
+  private photoFronts() {
+    const L = LAND.cinema, mat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.85 }), m = new THREE.Mesh(new THREE.PlaneGeometry(CINEMA_FRONT.w, CINEMA_FRONT.h), mat);
+    m.applyMatrix4(mul(at(L), pose(0, CINEMA_FRONT.h / 2, L.d / 2 + 0.04))); m.receiveShadow = true; this.group.add(m);
+    new THREE.TextureLoader().load(`${import.meta.env.BASE_URL}photos/cinema-impero.jpg`, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; this.textures.push(t); mat.map = t; mat.needsUpdate = true; });
+  }
   private stands() {
     const std = (c: string, e = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.6, emissive: e ? c : '#000', emissiveIntensity: e });
     const stand = (x: number, z: number, roof: string, glow: string, table: string, text: string) => {
