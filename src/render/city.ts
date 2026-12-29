@@ -1,6 +1,7 @@
 /** Asmara in 3D. Our own simple models after the real buildings; all shapes are built in code for now. */
 import { busSigns } from './busSign';
 import * as THREE from 'three';
+import { smoothVehicle } from './carShape';
 import { hash2, rng } from '../core/math';
 import { BACK, type RoomId } from '../city/home';
 import { HomeView } from './home';
@@ -189,11 +190,21 @@ function smallThings(k: Kit) {
 
 // --- Vehicles: our own rounded shapes, no real make. ---
 export function vehicle(kind: Kind, tint: string): THREE.BufferGeometry {
-  const b = new Builder(), glass = '#2a3a42', wheel = (x: number, z: number, r: number) => { b.add(new THREE.CylinderGeometry(r, r, 0.22, 14).rotateZ(Math.PI / 2), pose(x, r, z), '#1f1c1b'); b.add(new THREE.CylinderGeometry(r * 0.5, r * 0.5, 0.24, 10).rotateZ(Math.PI / 2), pose(x, r, z), '#b9b6ae'); };
+  const b = new Builder(), wheel = (x: number, z: number, r: number) => { b.add(new THREE.CylinderGeometry(r, r, 0.22, 14).rotateZ(Math.PI / 2), pose(x, r, z), '#1f1c1b'); b.add(new THREE.CylinderGeometry(r * 0.5, r * 0.5, 0.24, 10).rotateZ(Math.PI / 2), pose(x, r, z), '#b9b6ae'); };
   if (kind === 'moto') { wheel(0, 0.72, 0.33); wheel(0, -0.72, 0.33); b.box(0.16, 0.18, 1.3, pose(0, 0.55, 0), '#2a2a2a'); b.box(0.36, 0.26, 0.55, pose(0, 0.86, 0.25), tint); b.box(0.3, 0.12, 0.6, pose(0, 0.86, -0.3), '#1b1b1b'); b.box(0.66, 0.05, 0.05, pose(0, 1.12, 0.55), '#333'); b.box(0.06, 0.4, 0.06, pose(0, 0.9, 0.62), '#333'); b.box(0.14, 0.12, 0.06, pose(0, 0.96, 0.68), '#fff6d0'); b.box(0.4, 0.55, 0.26, pose(0, 1.3, -0.18, 0, 0.25), '#2b3442'); b.add(new THREE.SphereGeometry(0.15, 12, 9), pose(0, 1.72, -0.06), '#f2f2f2'); for (const s of [-1, 1]) { b.box(0.11, 0.42, 0.11, pose(s * 0.17, 1.05, 0.02, 0.9), '#22262e'); b.box(0.09, 0.4, 0.09, pose(s * 0.22, 1.3, 0.18, 1.1), '#2b3442'); } return b.build(); }
-  if (kind === 'bus') { b.box(2.5, 1.35, 9, pose(0, 1.1, 0), tint); b.box(2.46, 0.95, 8.8, pose(0, 2.2, 0), glass); b.box(2.5, 0.22, 9, pose(0, 2.78, 0), '#f1e6cf'); for (let i = 0; i < 8; i++) for (const x of [-1, 1]) b.box(0.07, 0.95, 0.14, pose(x * 1.22, 2.2, -3.9 + i * 1.12), tint); b.box(2.54, 0.2, 9.04, pose(0, 1.4, 0), '#f1e6cf'); for (const x of [-0.9, 0.9]) { b.box(0.34, 0.26, 0.08, pose(x, 0.85, 4.52), '#ffeeb8'); b.box(0.3, 0.2, 0.08, pose(x, 0.85, -4.52), '#a4221a'); } b.box(2.4, 0.2, 0.2, pose(0, 0.55, 4.5), '#3a3a3a'); for (const x of [-1.12, 1.12]) for (const z of [-2.8, 2.9]) wheel(x, z, 0.46); return b.build(); }
-  const round = (w: number, h: number, l: number, y: number, z: number, p: number, c: string) => { const g = new THREE.BoxGeometry(w, h, l, 6, 4, 8), P = g.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < P.count; i++) { v.set(P.getX(i) / (w / 2), P.getY(i) / (h / 2), P.getZ(i) / (l / 2)); const k = Math.pow(Math.pow(Math.abs(v.x), p) + Math.pow(Math.abs(v.y), p) + Math.pow(Math.abs(v.z), p), -1 / p), m = Math.max(Math.abs(v.x), Math.abs(v.y), Math.abs(v.z)); P.setXYZ(i, (v.x * k * m * w) / 2, (v.y * k * m * h) / 2, (v.z * k * m * l) / 2); } g.computeVertexNormals(); b.add(g, pose(0, y, z), c); };
-  round(1.6, 0.86, 3.95, 0.68, 0, 5, tint); round(1.42, 0.82, 2.15, 1.08, -0.25, 4.2, glass); round(1.36, 0.2, 1.75, 1.43, -0.25, 4, tint); for (const x of [-1, 1]) b.box(0.06, 0.5, 0.12, pose(x * 0.69, 1.18, -0.15), tint); for (const x of [-0.55, 0.55]) { b.add(new THREE.SphereGeometry(0.13, 9, 6).scale(1, 1, 0.5), pose(x, 0.74, 1.9), '#fff3cf'); b.box(0.2, 0.14, 0.06, pose(x, 0.74, -1.93), '#a4221a'); } for (const z of [-1.97, 1.97]) b.box(1.5, 0.1, 0.1, pose(0, 0.44, z), '#c9c6be'); if (kind === 'taxi') b.box(0.5, 0.16, 0.22, pose(0, 1.6, -0.25), '#fff3cf'); for (const x of [-0.72, 0.72]) for (const z of [-1.2, 1.2]) wheel(x, z, 0.31); return b.build();
+  return smoothVehicle(kind, tint);
+}
+/** A flowering jacaranda: it stands where every third palm was, so nothing new blocks the pavement. */
+function jacaranda() {
+  const wood = new Builder(), leaf = new Builder(), r = rng(31);
+  for (let i = 0; i < 6; i++) wood.tube(0.22 - i * 0.015, 0.2 - i * 0.015, 0.62, pose(Math.sin(i * 0.5) * 0.08, i * 0.58, 0, i), '#7a5f48', 8);
+  for (const a of [0.3, 2.4, 4.5]) wood.tube(0.1, 0.05, 2, pose(0, 3.1, 0, a, 0, 0.62), '#7a5f48', 6);
+  const tones = ['#8f6fc4', '#a585d6', '#7b5cb0', '#b79be0', '#6f9150'];
+  for (let i = 0; i < 420; i++) {
+    const a = r() * Math.PI * 2, e = r() * 2 - 0.6, R = 1.3 + r() * 0.8, x = Math.cos(a) * Math.cos(e) * R * 1.25, y = 4.7 + Math.sin(e) * R * 0.75, z = Math.sin(a) * Math.cos(e) * R * 1.25;
+    leaf.add(new THREE.CircleGeometry(0.2 + r() * 0.14, 5), pose(x, y, z, r() * 6, r() * 3 - 1.5, r() * 3), new THREE.Color(tones[Math.floor(r() * tones.length)]));
+  }
+  return { wood: wood.build(), leaf: leaf.build() };
 }
 function palm() {
   const wood = new Builder(), leaf = new Builder(), r = rng(12), H = 7.6; for (let i = 0; i < 9; i++) wood.tube(0.25 - i * 0.008, 0.225 - i * 0.008, H / 9 + 0.05, pose(Math.sin(i * 0.3) * 0.05, (i * H) / 9, 0, i), i % 2 ? '#8f7a62' : '#7d6a54', 8); wood.add(new THREE.SphereGeometry(0.36, 9, 7).scale(1, 1.4, 1), pose(0.05, H - 0.2, 0), '#8a6a44');
@@ -202,15 +213,18 @@ function palm() {
 }
 
 export class CityView {
-  readonly group = new THREE.Group(); private mats: Record<keyof Kit, THREE.Material>; private leaf = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }); private cars: THREE.Mesh[] = []; private textures: THREE.Texture[] = []; private home: HomeView; private shop: ShopView;
+  readonly group = new THREE.Group(); private mats: Record<keyof Kit, THREE.Material>; private leaf = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }); private cars: THREE.Mesh[] = []; private gloss = new THREE.MeshPhysicalMaterial({ vertexColors: true, metalness: 0.3, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.3 }); private textures: THREE.Texture[] = []; private home: HomeView; private shop: ShopView;
   constructor(scene: THREE.Object3D, private q: { textures: number; shadows: boolean }, stone: ReturnType<typeof tex.stone>) {
     const k: Kit = { wall: new Builder(), stone: new Builder(), paint: new Builder(), glass: new Builder(), pave: new Builder(), road: new Builder(), sign: new Builder(), lamp: new Builder() };
     streets(k); suburbs(k, q.textures > 256 ? 420 : 230); for (const b of BUILDINGS) house(k, b); cathedral(k); mosque(k); mariam(k); opera(k); cinema(k); tagliero(k); publicPlaces(k); smallThings(k);
     const T = { wall: tex.plaster(q.textures), pave: tex.paving(q.textures), road: tex.asphalt(q.textures) }, std = (o: object, rough: number) => new THREE.MeshStandardMaterial({ ...o, vertexColors: true, roughness: rough }), signs = signTexture(); this.textures = [...Object.values(T).flatMap((t) => [t.map, t.normalMap]), signs];
     this.mats = { wall: std(T.wall, 0.92), stone: std(stone, 0.95), paint: std({}, 0.72), glass: std({ emissive: '#ffb45c', emissiveIntensity: 0, color: '#33434a', metalness: 0.25, envMapIntensity: 1.3 }, 0.16), pave: std(T.pave, 0.95), road: std(T.road, 0.97), sign: new THREE.MeshStandardMaterial({ map: signs, roughness: 0.7 }), lamp: std({ emissive: '#ffd89a', emissiveIntensity: 0.25 }, 0.4) };
     for (const n of Object.keys(k) as (keyof Kit)[]) { const m = new THREE.Mesh(k[n].build(), this.mats[n]); m.castShadow = q.shadows && !['pave', 'road', 'glass', 'lamp', 'sign'].includes(n); m.receiveShadow = true; this.group.add(m); }
-    const p = palm(); for (const [g, m] of [[p.wood, this.mats.paint], [p.leaf, this.leaf]] as const) { const i = new THREE.InstancedMesh(g, m, PALMS.length); PALMS.forEach((o, n) => i.setMatrixAt(n, pose(o.x, KERB, o.z, n * 1.7, 0, 0, 0.88 + hash2(n, 3, 4) * 0.28))); i.castShadow = q.shadows; i.frustumCulled = false; this.group.add(i); }
-    const bus = vehicle('bus', '#c0392b'); BUSES.forEach((o, i) => { const m = new THREE.Mesh(bus, this.mats.paint); m.position.set(o.x, KERB, o.z); m.rotation.y = o.rot + (i ? 0 : 0.03); m.castShadow = q.shadows; m.add(i ? busSigns(['Keren · Massawa', 'ከረን · ባጽዕ'], '2') : busSigns(['Adi Felema', 'ዓዲ ፈለማ'], '1')); this.group.add(m); }); this.stands(); scene.add(this.group); this.home = new HomeView(scene, q.shadows);
+    const p = palm(), j = jacaranda(), trees: [THREE.BufferGeometry, THREE.Material, typeof PALMS][] = [];
+    const palms = PALMS.filter((_, n) => n % 3 !== 2), flowering = PALMS.filter((_, n) => n % 3 === 2);
+    trees.push([p.wood, this.mats.paint, palms], [p.leaf, this.leaf, palms], [j.wood, this.mats.paint, flowering], [j.leaf, this.leaf, flowering]);
+    for (const [g, m, list] of trees) { const i = new THREE.InstancedMesh(g, m, list.length); list.forEach((o, n) => i.setMatrixAt(n, pose(o.x, KERB, o.z, n * 1.7, 0, 0, 0.88 + hash2(n, 3, 4) * 0.28))); i.castShadow = q.shadows; i.frustumCulled = false; this.group.add(i); }
+    const bus = vehicle('bus', '#c0392b'); BUSES.forEach((o, i) => { const m = new THREE.Mesh(bus, this.gloss); m.position.set(o.x, KERB, o.z); m.rotation.y = o.rot + (i ? 0 : 0.03); m.castShadow = q.shadows; m.add(i ? busSigns(['Keren · Massawa', 'ከረን · ባጽዕ'], '2') : busSigns(['Adi Felema', 'ዓዲ ፈለማ'], '1')); this.group.add(m); }); this.stands(); scene.add(this.group); this.home = new HomeView(scene, q.shadows);
     this.photoFronts();
     const front = roomOf('shop').d / 2 + 0.12, board = (t: Sign) => { const s: Kit = { ...k, sign: new Builder(), paint: new Builder() }; sign(s, t, pose(0, 3.02, front), 4.6, 0.82); const g = new THREE.Mesh(s.sign.build(), this.mats.sign), e = new THREE.Mesh(s.paint.build(), this.mats.paint); g.add(e); return g; }; this.shop = new ShopView(scene, q.shadows, { none: board('ንክራይ · TO LET'), grocery: board('ድኳን ኣስቤዛ · GROCERY'), cafe: board('ቤት ቡን · CAFE'), clothes: board('ክዳን · CLOTHES') });
   }
@@ -236,8 +250,8 @@ export class CityView {
   update(cars: readonly { kind: Kind; tint: string; x: number; z: number; h: number; roll: number }[], hour: number, room: RoomId, door: number, shop: ShopLook | null, shopDoor: number) {
     this.home.update(room, door); this.shop.update(shop, shopDoor);
     const night = hour < 6 || hour > 18.2 ? 1 : hour > 17.2 ? (hour - 17.2) : hour < 6.8 ? 6.8 - hour : 0; (this.mats.glass as THREE.MeshStandardMaterial).emissiveIntensity = night * 0.85; (this.mats.lamp as THREE.MeshStandardMaterial).emissiveIntensity = 0.25 + night * 3.2;
-    cars.forEach((c, i) => { let m = this.cars[i]; const key = `${c.kind}${c.tint}`; if (!m) { m = this.cars[i] = new THREE.Mesh(vehicle(c.kind, c.tint), this.mats.paint); m.userData.key = key; m.castShadow = this.q.shadows; m.receiveShadow = true; this.group.add(m); } else if (m.userData.key !== key) { m.geometry.dispose(); m.geometry = vehicle(c.kind, c.tint); m.userData.key = key; } m.visible = true; m.position.set(c.x, 0.01 + Math.sin(c.roll * 3) * 0.008, c.z); m.rotation.y = c.h; });
+    cars.forEach((c, i) => { let m = this.cars[i]; const key = `${c.kind}${c.tint}`; if (!m) { m = this.cars[i] = new THREE.Mesh(vehicle(c.kind, c.tint), this.gloss); m.userData.key = key; m.castShadow = this.q.shadows; m.receiveShadow = true; this.group.add(m); } else if (m.userData.key !== key) { m.geometry.dispose(); m.geometry = vehicle(c.kind, c.tint); m.userData.key = key; } m.visible = true; m.position.set(c.x, 0.01 + Math.sin(c.roll * 3) * 0.008, c.z); m.rotation.y = c.h; });
     for (let i = cars.length; i < this.cars.length; i++) this.cars[i].visible = false;
   }
-  dispose() { this.home.dispose(); this.shop.dispose(); release(this.group); for (const m of Object.values(this.mats)) m.dispose(); this.leaf.dispose(); for (const t of this.textures) t.dispose(); }
+  dispose() { this.home.dispose(); this.shop.dispose(); release(this.group); for (const m of Object.values(this.mats)) m.dispose(); this.leaf.dispose(); this.gloss.dispose(); for (const t of this.textures) t.dispose(); }
 }
