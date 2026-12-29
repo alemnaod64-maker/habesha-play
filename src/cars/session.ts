@@ -7,7 +7,7 @@ import { C } from '../i18n/cars';
 import { CHECKPOINTS, DEALER, Drive, PARKED, POLICE_BASE, Police, RELEASE, VEHICLES, type VehicleId } from './cars';
 import type { Line } from '../village/dialogue';
 
-export interface Extra { kind: 'car' | 'taxi'; tint: string; x: number; z: number; h: number; roll: number }
+export interface Extra { kind: 'car' | 'taxi' | 'moto'; tint: string; x: number; z: number; h: number; roll: number }
 type Answer = { ok?: Record<string, unknown>; error?: string };
 export interface Ctx { world: World; p: { x: number; z: number; y: number; speed: number }; place(x: number, z: number, h: number): void; act(a: string, b?: object): Promise<Answer>; say(l: Line): void; thud(power: number): void; me: Account | null; now: number }
 export interface Job { n: number; stage: 'pickup' | 'deliver'; from: string; to: string }
@@ -30,7 +30,7 @@ export class Cars {
   /** Cars bought or taken stand near the car stand until somebody drives them. */
   sync(me: Account | null) {
     const g = me?.cars?.garage ?? []; let slot = 0;
-    for (const e of g) { if (this.car?.id === e.id) continue; const spec = VEHICLES[e.vehicle as VehicleId], d = this.own.get(e.id); if (!d) { this.own.set(e.id, new Drive(DEALER.x + 3 + 4.6 * slot, 7.1, Math.PI / 2, spec, e.stolen ? '#3b3b3b' : spec.tint)); } else d.tint = e.stolen ? '#3b3b3b' : spec.tint; slot++; }
+    for (const e of g) { if (this.car?.id === e.id) continue; const spec = VEHICLES[e.vehicle as VehicleId], d = this.own.get(e.id); if (!spec) continue; if (!d) { this.own.set(e.id, new Drive(DEALER.x + 3 + 4.6 * slot, 7.1, Math.PI / 2, spec, e.stolen ? '#3b3b3b' : spec.tint, e.vehicle === 'moto' ? 'moto' : 'car')); } else d.tint = e.stolen ? '#3b3b3b' : spec.tint; slot++; }
     for (const id of [...this.own.keys()]) if (!g.some((e) => e.id === id)) this.own.delete(id);
     if (this.car && !g.some((e) => e.id === this.car!.id)) { this.drive = null; this.car = null; }
     const w = me?.cars?.wanted; if (!w) { if (this.police.length) this.police = []; this.arrest = this.away = 0; } this.warned &&= !!w;

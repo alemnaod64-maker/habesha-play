@@ -3,7 +3,7 @@ import { clamp, damp, turnTo } from '../core/math';
 import type { Collider } from '../world/colliders';
 import { CX, STREETS } from './plan';
 
-export type Kind = 'car' | 'taxi' | 'bus';
+export type Kind = 'car' | 'taxi' | 'bus' | 'moto';
 const X = STREETS.filter((s) => s.along === 'z'), Z = STREETS.filter((s) => s.along === 'x');
 /** Middle and size of every crossing. */
 const CROSSINGS = X.flatMap((a) => Z.map((b) => [CX + a.at, b.at, Math.max(a.half, b.half)] as const));
@@ -21,7 +21,7 @@ const DRIVES: { kind: Kind; tint: string; round: readonly (readonly [number, num
   { kind: 'taxi', tint: '#e8b21e', round: [[1, 2], [5, 2], [5, 1], [1, 1]], from: 0 }, { kind: 'car', tint: '#7fa7a8', round: [[1, 2], [5, 2], [5, 1], [1, 1]], from: 0.5 }, { kind: 'car', tint: '#efe8d8', round: [[6, 2], [2, 2], [2, 3], [6, 3]], from: 0.1 }, { kind: 'bus', tint: '#c0392b', round: [[0, 2], [6, 2], [6, 4], [0, 4]], from: 0.35 },
   { kind: 'taxi', tint: '#e8b21e', round: [[6, 2], [2, 2], [2, 3], [6, 3]], from: 0.62 }, { kind: 'car', tint: '#9c4a3a', round: [[0, 0], [3, 0], [3, 2], [0, 2]], from: 0.2 }, { kind: 'car', tint: '#4b5f7d', round: [[4, 3], [0, 3], [0, 4], [4, 4]], from: 0.7 },
 ];
-export const SIZE: Record<Kind, { half: number; wide: number; tall: number }> = { car: { half: 1.95, wide: 0.8, tall: 1.45 }, taxi: { half: 1.95, wide: 0.8, tall: 1.6 }, bus: { half: 4.5, wide: 1.25, tall: 2.9 } };
+export const SIZE: Record<Kind, { half: number; wide: number; tall: number }> = { moto: { half: 1.05, wide: 0.4, tall: 1.5 }, car: { half: 1.95, wide: 0.8, tall: 1.45 }, taxi: { half: 1.95, wide: 0.8, tall: 1.6 }, bus: { half: 4.5, wide: 1.25, tall: 2.9 } };
 export class Car {
   /** The crossing this vehicle may use now. Everybody else waits before it. */
   hold = -1; x = 0; z = 0; h = 0; speed = 0; roll = 0; waiting = 0; private i = 0; private way: [number, number][];

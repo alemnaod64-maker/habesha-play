@@ -2,6 +2,7 @@
 import type { Line } from '../village/dialogue';
 
 export const C = {
+  moto: ['Motorbike', 'ሞቶ', 'ሞተር ሳይክል'], food: ['Food delivery', 'መብጽሕቲ መግቢ', 'የምግብ ማድረስ'], foodWhy: ['Take hot food from the restaurant to the address. Any way is fine: walk, bicycle, motorbike or car. Food left for ten minutes is cold.', 'ውዑይ መግቢ ካብ ቤት መግቢ ናብቲ ኣድራሻ ኣብጽሕ። ብእግሪ፣ ብብሽክሌታ፣ ብሞቶ ወይ ብመኪና። ዓሰርተ ደቒቕ ዝጸንሐ መግቢ ይዝሕል።', 'ትኩስ ምግብ ከምግብ ቤቱ ወደ አድራሻው አድርስ። በእግር፣ በብስክሌት፣ በሞተር ወይም በመኪና። አሥር ደቂቃ የቆየ ምግብ ይቀዘቅዛል።'], deliver2: ['Deliver', 'ኣብጽሕ', 'አድርስ'], onWay: ['On the way', 'ኣብ መገዲ', 'በመንገድ ላይ'], foodGo: ['Food packed. Follow the marker.', 'መግቢ ተጠቕሊሉ። ምልክት ስዓብ።', 'ምግቡ ታሽጓል። ምልክቱን ተከተል።'], foodDone: ['Delivered, still hot. Paid.', 'ውዑይ ከሎ በጺሑ። ተኸፊሉ።', 'ትኩስ እያለ ደርሷል። ተከፍሏል።'], foodCold: ['Too late, the food went cold.', 'ደንጉኻ፣ መግቢ ዘሓለ።', 'ዘገየህ፣ ምግቡ ቀዘቀዘ።'],
   account: ['First open your account: Menu, Earn, Coins, Play now.', 'ቅድም ሕሳብካ ክፈት: ሜኑ፣ ኣታዊ፣ ሳንቲም፣ ሕጂ ተጻወት።', 'መጀመሪያ መዝገብህን ክፈት: ሜኑ፣ ገቢ፣ ሳንቲም፣ አሁን ተጫወት።'],
   closer: ['Walk closer to the car, then tap it.', 'ናብ መኪና ቀረብ በል፣ ድሕሪኡ ጠውቓ።', 'ወደ መኪናው ቅረብ፣ ከዚያ ንካው።'], brake: ['Brake', 'ፍሬኖ', 'ፍሬን'], zoomIn: ['Closer', 'ቀረባ', 'ቅርብ'], zoomOut: ['Further', 'ርሑቕ', 'ራቅ'],
   dealer: ['Car stand', 'መደበር መኪና', 'የመኪና መቆሚያ'], buy: ['Cars to buy', 'መኪናታት ንምግዛእ', 'የሚሸጡ መኪኖች'], city: ['City car', 'መኪና ከተማ', 'የከተማ መኪና'], family: ['Family car', 'መኪና ስድራቤት', 'የቤተሰብ መኪና'], faster: ['faster', 'ዝለዓለ ቅልጡፍ', 'የበለጠ ፈጣን'], bought: ['Yours', 'ናትካ', 'የአንተ'],

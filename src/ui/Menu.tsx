@@ -32,7 +32,7 @@ const ICON = { board: 'M3 7h18v10H3zM7.5 10v.01M12 10v.01M16.5 10v.01M7.5 14v.01
 /** Big buttons that show the way to something to do here. */
 function Go({ game, t, open }: { game: Game; t: T; open(k: Key): void }) {
   const go = (id: string) => { game.mark(id); game.resume(); }, mark = (id: string, d: string) => <button key={id} onClick={() => go(id)}><Icon d={d} />{game.placeName(id)}</button>, page = (k: Key, d: string) => <button key={k} onClick={() => open(k)}><Icon d={d} />{t(k)}</button>;
-  return <div className="tiles">{game.inCity ? [mark('casino', ICON.cards), mark('dealer', ICON.car)] : game.inTown ? null : [...GAMES.map((g) => mark(`play-${g}`, g === 'football' ? ICON.ball : ICON.board)), mark('farm', ICON.farm), page('animals', ICON.animal)]}{page('jobs', ICON.work)}{page('travel', ICON.bus)}</div>;
+  return <div className="tiles">{game.inCity ? [mark('casino', ICON.cards), mark('dealer', ICON.car), mark('food', ICON.work)] : game.inTown ? null : [...GAMES.map((g) => mark(`play-${g}`, g === 'football' ? ICON.ball : ICON.board)), mark('farm', ICON.farm), page('animals', ICON.animal)]}{page('jobs', ICON.work)}{page('travel', ICON.bus)}</div>;
 }
 const Icon = ({ d }: { d: string }) => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
 export function Menu({ game, s, t }: { game: Game; s: Snapshot; t: T }) {

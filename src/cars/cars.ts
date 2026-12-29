@@ -5,10 +5,15 @@ import { clearWay, route, type Pt } from './route';
 import type { Collider } from '../world/colliders';
 import type { World } from '../world/world';
 
-export type VehicleId = 'city' | 'family';
+export type VehicleId = 'city' | 'family' | 'moto';
 export interface Spec { top: number; accel: number; tint: string; price: number; tank: number; metres: number }
 /** The price, tank and range are copied from the server for display; a test compares them. */
-export const VEHICLES: Record<VehicleId, Spec> = { city: { top: 14, accel: 5.5, tint: '#c9b27a', price: 1600, tank: 35, metres: 400 }, family: { top: 19, accel: 7.5, tint: '#3d6b5a', price: 3200, tank: 50, metres: 300 } };
+export const VEHICLES: Record<VehicleId, Spec> = { city: { top: 14, accel: 5.5, tint: '#c9b27a', price: 1600, tank: 35, metres: 400 }, family: { top: 19, accel: 7.5, tint: '#3d6b5a', price: 3200, tank: 50, metres: 300 }, moto: { top: 18, accel: 9, tint: '#1d3f8a', price: 900, tank: 10, metres: 700 } };
+/** Food deliveries: the restaurant on Nakfa Street and six places to bring food to. The same as the server (015_moto_food.sql). */
+export const FOOD_SPOTS: Record<string, { x: number; z: number }> = { k0: { x: CX + 62, z: -73 }, d1: { x: CX + 255, z: 0 }, d2: { x: CX - 85, z: -92 }, d3: { x: CX + 125, z: 62 }, d4: { x: CX - 160, z: 130 }, d5: { x: CX + 200, z: -78 }, d6: { x: CX - 30, z: 62 } };
+export const FOOD_NAME: Record<string, [string, string, string]> = { k0: ['Restaurant, Nakfa Street', 'ቤት መግቢ፣ ጎደና ንቕፋ', 'ምግብ ቤት፣ ንቅፋ ጎዳና'], d1: ['Bahti Meskerem Square', 'ባሕቲ መስከረም', 'ባሕቲ መስከረም አደባባይ'], d2: ['Market, Nakfa Street', 'ዕዳጋ፣ ጎደና ንቕፋ', 'ገበያ፣ ንቅፋ ጎዳና'], d3: ['South Street, east', 'ደቡባዊ ጎደና፣ ምብራቕ', 'ደቡብ ጎዳና፣ ምሥራቅ'], d4: ['Mereb Street, west', 'ጎደና መረብ፣ ምዕራብ', 'መረብ ጎዳና፣ ምዕራብ'], d5: ['Nakfa Street, far east', 'ጎደና ንቕፋ፣ ርሑቕ ምብራቕ', 'ንቅፋ ጎዳና፣ ሩቅ ምሥራቅ'], d6: ['South Street, middle', 'ደቡባዊ ጎደና፣ ማእከል', 'ደቡብ ጎዳና፣ መሃል'] };
+/** The food stand on Harnet Avenue, where deliveries are given. */
+export const FOOD = { x: CX + 100, z: 10.5 };
 /** Places for car jobs, in game metres: the same as the server's checkpoints. */
 export const CHECKPOINTS: Record<string, { x: number; z: number }> = { c1: { x: CX - 200, z: 0 }, c2: { x: CX - 120, z: 0 }, c3: { x: CX - 50, z: 0 }, c4: { x: CX + 20, z: 0 }, c5: { x: CX + 90, z: 0 }, c6: { x: CX + 160, z: 0 }, c7: { x: CX - 50, z: -78 }, c8: { x: CX + 160, z: -78 } };
 export const CHECKPOINT_NAME: Record<string, [string, string, string]> = { c1: ['Sematat crossing', 'መስቀለኛ ሰማታት', 'ሰማታት መስቀለኛ'], c2: ['Harnet, west crossing', 'ሓርነት፣ ምዕራባዊ መስቀለኛ', 'ሐርነት፣ ምዕራብ መስቀለኛ'], c3: ['Harnet, first crossing', 'ሓርነት፣ ቀዳማይ መስቀለኛ', 'ሐርነት፣ የመጀመሪያ መስቀለኛ'], c4: ['Harnet, middle crossing', 'ሓርነት፣ ማእከላይ መስቀለኛ', 'ሐርነት፣ መካከለኛ መስቀለኛ'], c5: ['Harnet, east crossing', 'ሓርነት፣ ምብራቓዊ መስቀለኛ', 'ሐርነት፣ ምሥራቅ መስቀለኛ'], c6: ['Harnet, far east crossing', 'ሓርነት፣ ርሑቕ ምብራቕ', 'ሐርነት፣ ሩቅ ምሥራቅ'], c7: ['Nakfa Street crossing', 'መስቀለኛ ጎደና ንቅፋ', 'ንቅፋ ጎዳና መስቀለኛ'], c8: ['Nakfa Street, east', 'ጎደና ንቅፋ፣ ምብራቕ', 'ንቅፋ ጎዳና፣ ምሥራቅ'] };
@@ -24,7 +29,7 @@ export const POLICE_BASE = { x: CX - 120, z: -6 }, RELEASE = { x: CX - 120, z: 1
 
 export class Drive {
   speed = 0; roll = 0; blocked = 0;
-  constructor(public x: number, public z: number, public h: number, public spec: Spec, public tint: string, public kind: 'car' | 'taxi' = 'car') {}
+  constructor(public x: number, public z: number, public h: number, public spec: Spec, public tint: string, public kind: 'car' | 'taxi' | 'moto' = 'car') {}
   /** One step. `throttle` and `steer` are between -1 and 1 (steer 1 is to the right). Returns how hard it hit something. */
   step(dt: number, throttle: number, steer: number, brake: boolean, world: World, feet: number, fuel = true) {
     const s = this.spec, up = fuel ? throttle : Math.min(0, throttle);
@@ -38,7 +43,7 @@ export class Drive {
     for (const o of [1.15, -1.15]) { const r = world.resolve(nx + f * o, nz + g * o, feet, 1.3, 0.85, 0.3), dx = r.x - (nx + f * o), dz = r.z - (nz + g * o); if (r.hit) { nx += dx; nz += dz; hit = Math.max(hit, Math.hypot(dx, dz) * 20); } }
     this.roll += Math.hypot(nx - this.x, nz - this.z); this.x = nx; this.z = nz; if (hit > 0.2) this.speed *= 0.55; return Math.min(hit, 10);
   }
-  collider(): Collider { return { kind: 'box', x: this.x, z: this.z, hw: 0.8, hd: 1.95, rot: this.h, base: -0.5, top: 1.45, camera: true }; }
+  collider(): Collider { const m = this.kind === 'moto'; return { kind: 'box', x: this.x, z: this.z, hw: m ? 0.4 : 0.8, hd: m ? 1.05 : 1.95, rot: this.h, base: -0.5, top: 1.45, camera: true }; }
 }
 /** Police cars chase whoever is wanted. They are slower than the family car, so it is possible to get away. */
 export class Police extends Drive {

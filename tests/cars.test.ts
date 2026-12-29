@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import sql from '../server/migrations/009_cars.sql?raw';
+import sql9 from '../server/migrations/009_cars.sql?raw';
+import sql15 from '../server/migrations/015_moto_food.sql?raw';
+const sql = sql9 + sql15;
 import { CX } from '../src/city/plan';
-import { CASINO, CHECKPOINTS, CHECKPOINT_NAME, DEALER, Drive, PARKED, POLICE_BASE, Police, RELEASE, VEHICLES } from '../src/cars/cars';
+import { FOOD, FOOD_SPOTS, CASINO, CHECKPOINTS, CHECKPOINT_NAME, DEALER, Drive, PARKED, POLICE_BASE, Police, RELEASE, VEHICLES } from '../src/cars/cars';
 import { K, K_KIND, K_TROUBLE } from '../src/i18n/casino';
 import { C, C_KIND, C_TROUBLE } from '../src/i18n/cars';
 import { CITY_AREA, Nav } from '../src/village/nav';
@@ -18,6 +20,7 @@ describe('cars: client and server agree', () => {
     for (const [id, c] of Object.entries(CHECKPOINTS)) expect(sql).toContain(`('${id}',${c.x - CX},${c.z})`);
     expect(Object.keys(CHECKPOINT_NAME).sort()).toEqual(Object.keys(CHECKPOINTS).sort());
   });
+  it('uses the food places of the server', () => { for (const [id, c] of Object.entries(FOOD_SPOTS)) expect(sql).toContain(`('${id}', ${c.x - CX}, ${c.z})`); });
   it('parks the cars that the server lists', () => {
     for (const k of PARKED) expect(sql).toContain(`('${k.id}','${k.vehicle}')`); expect(PARKED).toHaveLength(6);
   });
@@ -27,7 +30,7 @@ describe('cars: client and server agree', () => {
 });
 describe('cars: places', () => {
   it('has room for a car at the stand, the kerb places, the police and the checkpoints', () => {
-    const at = [['stand', DEALER], ['casino', CASINO], ['police', POLICE_BASE], ['release', RELEASE], ...PARKED.map((k) => [k.id, k] as const), ...Object.entries(CHECKPOINTS)] as [string, { x: number; z: number }][];
+    const at = [['stand', DEALER], ['casino', CASINO], ['police', POLICE_BASE], ['release', RELEASE], ...PARKED.map((k) => [k.id, k] as const), ...Object.entries(CHECKPOINTS), ['food', FOOD], ...Object.entries(FOOD_SPOTS)] as [string, { x: number; z: number }][];
     for (const [n, p] of at) expect(wide.free(p.x, p.z), n).toBe(true);
   });
 });
