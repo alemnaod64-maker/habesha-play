@@ -38,9 +38,9 @@ export function Email({ game, s, link }: { game: Game; s: Snapshot; link?: boole
 export function Entry({ game, s }: { game: Game; s: Snapshot }) {
   const l = s.settings.lang, [name, setName] = useState(s.look.name), [code, setCode] = useState(''), [old, setOld] = useState(false), busy = s.purse.busy;
   if (s.purse.status === 'away') return <><Trouble s={s} /><button className="main" disabled={busy} onClick={() => void game.eco.connect()}>{say(busy ? E.waiting : E.reach, l)}</button></>;
-  return <div className="entry"><Email game={game} s={s} /><h3>{say(E.noAccount, l)}</h3><p>{say(E.why, l)}</p><Trouble s={s} />{old ? <><label>{say(E.code, l)}<input id="account-code" value={code} autoComplete="off" spellCheck={false} maxLength={60} onChange={(e) => setCode(e.target.value)} /></label><button className="main" disabled={busy || !code} onClick={() => void game.enterCode(code)}>{say(busy ? E.waiting : E.enter, l)}</button></>
+  return <div className="entry"><h3>{say(E.noAccount, l)}</h3><p>{say(E.why, l)}</p><Trouble s={s} />{old ? <><label>{say(E.code, l)}<input id="account-code" value={code} autoComplete="off" spellCheck={false} maxLength={60} onChange={(e) => setCode(e.target.value)} /></label><button className="main" disabled={busy || !code} onClick={() => void game.enterCode(code)}>{say(busy ? E.waiting : E.enter, l)}</button></>
     : <><label>{say(E.name, l)}<input id="account-name" value={name} maxLength={20} autoComplete="off" onChange={(e) => setName(e.target.value)} /></label><p>{say(E.seen, l)}</p><button className="main" disabled={busy || !name.trim()} onClick={() => void game.eco.join(name)}>{say(busy ? E.waiting : E.open, l)}</button></>}
-    <button onClick={() => setOld(!old)}>{say(old ? E.open : E.haveCode, l)}</button></div>;
+    <button onClick={() => setOld(!old)}>{say(old ? E.open : E.haveCode, l)}</button><details className="how"><summary>{say(E.haveEmail, l)}</summary><Email game={game} s={s} /></details></div>;
 }
 export function Code({ game, s }: { game: Game; s: Snapshot }) { const [on, set] = useState(false), l = s.settings.lang; return <div className="code"><h3>{say(E.code, l)}</h3><p>{say(E.codeWhy, l)}</p>{on ? <output>{showCode(game.eco.code ?? '')}</output> : <button onClick={() => set(true)}>{say(E.showCode, l)}</button>}</div>; }
 

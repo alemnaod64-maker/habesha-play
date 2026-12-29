@@ -7,6 +7,7 @@ import { WARE_NAMES } from '../towns/wares';
 import type { Line } from '../village/dialogue';
 
 export const E = {
+  haveEmail: ['I already play: sign in with email', 'ቀደም እጻወት: ብኢመይል እቶ', 'ቀድሞ እጫወታለሁ: በኢሜይል ግባ'],
   email: ['Email', 'ኢመይል', 'ኢሜይል'], emailWhy: ['Sign in with your email to keep your game on any phone.', 'ጸወታኻ ኣብ ዝኾነ ተሌፎን ንክትሕዞ ብኢመይልካ እቶ።', 'ጨዋታህን በማንኛውም ስልክ ለመያዝ በኢሜይልህ ግባ።'], sendCode: ['Send me a code', 'ኮድ ስደደለይ', 'ኮድ ላክልኝ'], codeSent: ['We sent a 6-digit code to', 'ናብዚ ባለ 6 ቁጽሪ ኮድ ሰዲድና', 'ባለ 6 አሃዝ ኮድ ልከናል ወደ'], emailCode: ['Code from the email', 'ካብ ኢመይል ዝመጸ ኮድ', 'ከኢሜይሉ የመጣ ኮድ'], signIn: ['Sign in', 'እቶ', 'ግባ'],
   badCode: ['That code is wrong or too old. Ask for a new one.', 'እዚ ኮድ ጌጋ ወይ ኣረጊ እዩ። ሓድሽ ሕተት።', 'ይህ ኮድ የተሳሳተ ወይም ያረጀ ነው። አዲስ ጠይቅ።'], linkEmail: ['Keep this game safe with your email', 'ነዚ ጸወታ ብኢመይልካ ሓልዎ', 'ይህን ጨዋታ በኢሜይልህ ጠብቅ'], emailIs: ['Signed in as', 'ዝኣቶ ከም', 'የገባው እንደ'], newName: ['New here? Your name', 'ሓድሽ ዲኻ? ስምካ', 'አዲስ ነህ? ስምህ'],
   emailApp: ['Email sign-in works in the app and on the website, not in this preview.', 'ብኢመይል ምእታው ኣብቲ ኣፕን መርበብን ይሰርሕ፣ ኣብዚ ቅድመ-ርእይ ኣይኮነን።', 'በኢሜይል መግባት በመተግበሪያውና በድረ-ገጹ ይሰራል፣ በዚህ ቅድመ-እይታ አይደለም።'], emailSlow: ['Too many emails. Wait a few minutes, then try again.', 'ብዙሕ ኢመይል። ቁሩብ ደቓይቕ ተጸበ።', 'ብዙ ኢሜይል። ጥቂት ደቂቃ ቆይ።'],
@@ -14,7 +15,7 @@ export const E = {
   noAccount: ['Open your village account', 'ናይ ዓዲ ሕሳብካ ክፈት', 'የመንደር መዝገብህን ክፈት'],
   why: ['Your coins, fields and rewards are kept on the Habesha Play server. You start with 100 coins and two bags of barley seed.', 'ሳንቲምካ፣ ግራውትኻን ዓስብኻን ኣብ ሰርቨር ሓበሻ ፕለይ ይዕቀብ። ብ100 ሳንቲምን ክልተ ከረጺት ዘርኢ ስገምን ትጅምር።', 'ሳንቲምህ፣ እርሻህና ሽልማትህ በሐበሻ ፕለይ ሰርቨር ይቀመጣሉ። በ100 ሳንቲምና በሁለት ከረጢት የገብስ ዘር ትጀምራለህ።'],
   seen: ['Other players can see this name in the rankings.', 'ካልኦት ተጻወትቲ ነዚ ስም ኣብ ተርታ ይርእይዎ።', 'ሌሎች ተጫዋቾች ይህን ስም በደረጃ ዝርዝር ያያሉ።'],
-  name: ['Name', 'ስም', 'ስም'], open: ['Open account', 'ሕሳብ ክፈት', 'መዝገብ ክፈት'], haveCode: ['I have a code', 'ኮድ ኣለኒ', 'ኮድ አለኝ'], enter: ['Use this code', 'በዚ ኮድ እቶ', 'በዚህ ኮድ ግባ'], reach: ['Connect again', 'ደጊምካ ተራኸብ', 'እንደገና አገናኝ'], waiting: ['One moment', 'ሓንሳብ ተጸበ', 'አንድ ጊዜ'],
+  name: ['Name', 'ስም', 'ስም'], open: ['Play now', 'ሕጂ ተጻወት', 'አሁን ተጫወት'], haveCode: ['I have a code', 'ኮድ ኣለኒ', 'ኮድ አለኝ'], enter: ['Use this code', 'በዚ ኮድ እቶ', 'በዚህ ኮድ ግባ'], reach: ['Connect again', 'ደጊምካ ተራኸብ', 'እንደገና አገናኝ'], waiting: ['One moment', 'ሓንሳብ ተጸበ', 'አንድ ጊዜ'],
   code: ['Your account code', 'ናይ ሕሳብካ ኮድ', 'የመዝገብህ ኮድ'], codeWhy: ['Keep it safe and private. It opens your account on another phone, and it is the only way back if this one is lost.', 'ብምስጢር ዓቅቦ። ኣብ ካልእ ተሌፎን ሕሳብካ ይኸፍት፣ እዚ እንተ ጠፊኡ እውን እቲ እንኮ መመለሲ እዩ።', 'በምስጢር ጠብቀው። በሌላ ስልክ መዝገብህን ይከፍታል፣ ይህ ቢጠፋም ብቸኛው መመለሻ ነው።'], showCode: ['Show code', 'ኮድ ኣርኢ', 'ኮዱን አሳይ'],
   erase: ['Delete my account', 'ሕሳበይ ደምስስ', 'መዝገቤን ሰርዝ'], eraseSure: ['Tap again to delete. Your coins and fields cannot be brought back.', 'ንምድምሳስ ደጊምካ ጠውቕ። ሳንቲምካን ግራውትኻን ኣይምለሱን።', 'ለመሰረዝ እንደገና ንካ። ሳንቲምህና እርሻህ አይመለሱም።'],
   take: ['Take this field', 'ነዚ ግራት ውሰድ', 'ይህን እርሻ ውሰድ'], free: ['free', 'ብነጻ', 'በነጻ'], first: ['Take the field before this one first', 'ቅድም ነቲ ቅድሚኡ ዘሎ ግራት ውሰድ', 'መጀመሪያ ከዚህ በፊት ያለውን እርሻ ውሰድ'], notYours: ['Nobody works this field.', 'ነዚ ግራት ዝሰርሖ የለን።', 'ይህን እርሻ የሚሠራ የለም።'],

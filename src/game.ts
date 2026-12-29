@@ -184,6 +184,8 @@ export class Game {
   /** Takes a car job; the server starts its clock when the player reaches the first crossing. */
   startCarJob(n: number) { const j = this.eco.me?.cars?.jobs.find((k) => k.n === n); if (!j) return; this.rides.job = { n, stage: 'pickup', from: j.from, to: j.to }; this.mark(`cp-${j.from}`); this.endTalk(); this.tell(C.pickup); }
   private leaveCar() { const d = this.rides.drive; if (!d) return; const at = this.rides.exit(); if (at) this.player.place(at.x, at.z, d.h); this.audio.thud(); }
+  /** Stops a car of the traffic and drives off in it. The server decides; the driver walks away. */
+  private async hijack(c: Car) { if (this.sending) return; this.sending = true; c.speed = 0; try { const vehicle = c.kind === 'taxi' ? 'family' : 'city', a = await this.act('hijack', { vehicle }); if (a.ok) { const g = this.eco.me?.cars?.garage.find((e) => e.stolen); if (g) { this.cars.splice(this.cars.indexOf(c), 1); this.rides.takeAt(c.x, c.z, c.h, vehicle, c.tint, g.id); this.idleLook = 0; this.tell(C.hot); } } } finally { this.sending = false; } }
   private async stealCar(spot: ParkedSpot) { if (this.sending) return; this.sending = true; try { const a = await this.act('steal', { spot: spot.id }); if (a.ok) { const g = this.eco.me?.cars?.garage.find((e) => e.stolen); if (g) { this.rides.take(spot, g.id); this.tell(C.hot); } } } finally { this.sending = false; } }
   private carWatch(dt: number) { if (!this.inCity || !this.eco.me) return; this.rides.sync(this.eco.me); this.rides.watch(dt, this.ctx(), (fine) => { this.player.place(RELEASE.x, RELEASE.z, RELEASE.h); this.open({ kind: 'caught', fine }); }); }
   private tell(l: readonly [string, string, string], big?: string) { this.queue.push({ key: 'purse', note: big, text: say(l, this.snapshot.settings.lang) }); }
@@ -356,16 +358,17 @@ export class Game {
   /** A tap on a car: get in if it is close, else say to walk closer. */
   private tapped(sx: number, sy: number) {
     if (!this.inCity || this.rides.driving || this.inRoom || this.inShop || this.match || this.riding) return; const p = this.player, g = this.view.pick?.(sx, sy, p.y); if (!g) return;
-    const own = this.rides.nearOwn(g.x, g.z, 2.6), hot = own ? null : this.rides.nearParked(g.x, g.z, 2.6), c = own ? own.d : hot; if (!c) return;
+    const own = this.rides.nearOwn(g.x, g.z, 2.6), hot = own ? null : this.rides.nearParked(g.x, g.z, 2.6), lane = own || hot ? null : this.cars.filter((c) => c.kind !== 'bus').find((c) => Math.hypot(c.x - g.x, c.z - g.z) < 3), c = own ? own.d : hot ?? lane; if (!c) return;
     if (Math.hypot(c.x - p.x, c.z - p.z) > 7) { this.tell(C.closer); return; }
-    if (own) { if (this.rides.enter(own.id, this.eco.me)) { this.audio.thud(); this.idleLook = 0; this.tell(C.needCar); } } else if (hot) void this.stealCar(hot);
+    if (!this.eco.me) { this.tell(C.account); return; }
+    if (own) { if (this.rides.enter(own.id, this.eco.me)) { this.audio.thud(); this.idleLook = 0; this.tell(C.needCar); } } else if (hot) void this.stealCar(hot); else if (lane) void this.hijack(lane);
   }
   /** The + and - buttons: five steps from close to far. */
   zoomStep(n: number) { const steps = [2.6, 4, 5.6, 7.6, 10.2], i = steps.reduce((b, v, k) => (Math.abs(v - this.zoom) < Math.abs(steps[b] - this.zoom) ? k : b), 0); this.zoom = steps[clamp(i + n, 0, steps.length - 1)]; }
   private step(dt: number) {
     const p = this.player, i = this.input.read(dt), jump = this.input.takeJump(), care = this.input.takeCare(), s = Math.sin(this.yaw), c = Math.cos(this.yaw);
     const wantUse = this.input.takeUse(); if (wantUse && !this.match) this.use(); const tap = this.input.takeTap(); if (tap) this.tapped(tap[0], tap[1]); if (care && this.snapshot.care) this.careFor(this.snapshot.care);
-    for (const v of this.villagers) { v.step(dt, this.save.hour, this.walkNav, p); if (v.walking && !this.inCity) for (const d of DOORS) if (this.shut.has(d.id) && Math.hypot(v.x - d.x, v.z - d.z) < 1.7) { this.shut.delete(d.id); this.audio.thud(); } }
+    const crowd = this.villagers.length < 90 ? [...this.villagers.filter((v) => !v.hidden), ...this.cars.map((c) => ({ x: c.x, z: c.z, r: c.kind === 'bus' ? 3.4 : 2.3 }))] : []; for (const v of this.villagers) { v.step(dt, this.save.hour, this.walkNav, p, crowd); if (v.walking && !this.inCity) for (const d of DOORS) if (this.shut.has(d.id) && Math.hypot(v.x - d.x, v.z - d.z) < 1.7) { this.shut.delete(d.id); this.audio.thud(); } }
     const walkers = this.cars.length ? [p, ...this.villagers.filter((v) => !v.hidden)] : []; for (const c of this.cars) c.step(dt, this.cars, walkers);
     const people = this.villagers.filter((v) => !v.hidden && Math.hypot(v.x - p.x, v.z - p.z) < 9).map((v) => v.collider());
     this.world.moving = this.inCity ? [...people, ...this.roomWalls(), ...this.cars.filter((c) => Math.hypot(c.x - p.x, c.z - p.z) < 14).map((c) => c.collider())] : [...DOORS.filter((d) => this.shut.has(d.id)).map(doorCollider), ...people, ...this.animals.filter((a) => a !== this.riding && Math.hypot(a.x - p.x, a.z - p.z) < 9).flatMap((a) => a.colliders())];

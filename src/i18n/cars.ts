@@ -2,6 +2,7 @@
 import type { Line } from '../village/dialogue';
 
 export const C = {
+  account: ['First open your account: Menu, Earn, Coins, Play now.', 'ቅድም ሕሳብካ ክፈት: ሜኑ፣ ኣታዊ፣ ሳንቲም፣ ሕጂ ተጻወት።', 'መጀመሪያ መዝገብህን ክፈት: ሜኑ፣ ገቢ፣ ሳንቲም፣ አሁን ተጫወት።'],
   closer: ['Walk closer to the car, then tap it.', 'ናብ መኪና ቀረብ በል፣ ድሕሪኡ ጠውቓ።', 'ወደ መኪናው ቅረብ፣ ከዚያ ንካው።'], brake: ['Brake', 'ፍሬኖ', 'ፍሬን'], zoomIn: ['Closer', 'ቀረባ', 'ቅርብ'], zoomOut: ['Further', 'ርሑቕ', 'ራቅ'],
   dealer: ['Car stand', 'መደበር መኪና', 'የመኪና መቆሚያ'], buy: ['Cars to buy', 'መኪናታት ንምግዛእ', 'የሚሸጡ መኪኖች'], city: ['City car', 'መኪና ከተማ', 'የከተማ መኪና'], family: ['Family car', 'መኪና ስድራቤት', 'የቤተሰብ መኪና'], faster: ['faster', 'ዝለዓለ ቅልጡፍ', 'የበለጠ ፈጣን'], bought: ['Yours', 'ናትካ', 'የአንተ'],
   yours: ['Your cars', 'መኪናታትካ', 'የአንተ መኪኖች'], none: ['You have no car yet.', 'ገና መኪና የብልካን።', 'ገና መኪና የለህም።'], fuel: ['Fuel', 'ነዳዲ', 'ነዳጅ'], litres: ['litres', 'ሊትሮ', 'ሊትር'], refuel: ['Fill the tank', 'ታንከር ምላእ', 'ታንከሩን ሙላ'], hot: ['Taken from the kerb. The police look for it.', 'ካብ ጐደና ዝተወሰደ። ፖሊስ የሎ ይደልዮ።', 'ከመንገድ የተወሰደ። ፖሊስ ይፈልገዋል።'], repaint: ['Paint it', 'ቀቢዕ', 'ቀለም ቀባ'],

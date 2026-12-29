@@ -25,5 +25,5 @@ export function Caught({ s, fine }: { s: Snapshot; fine: number }) {
 export function CarHud({ game, s }: { game: Game; s: Snapshot }) {
   const [, tick] = useState(0); useEffect(() => { const t = setInterval(() => tick((n) => n + 1), 250); return () => clearInterval(t); }, []);
   const r = game.rides, l = s.settings.lang; if (s.phase !== 'play' || (!r.driving && !r.wanted)) return null;
-  return <div className="carhud" role="status">{r.wanted && <b className="cops">{say(C.wantedChip, l)}</b>}{r.driving && r.drive && <span>{say(C.fuel, l)} {Math.round(r.fuel)} · {Math.round(Math.abs(r.drive.speed) * 3.6)} km/h</span>}</div>;
+  return <div className="carhud" role="status">{r.wanted && <b className="cops">{say(C.wantedChip, l)} <span className="stars" aria-label={`${s.purse.me?.cars?.stars ?? 2} / 5`}>{'★'.repeat(s.purse.me?.cars?.stars ?? 2)}<i>{'★'.repeat(5 - (s.purse.me?.cars?.stars ?? 2))}</i></span></b>}{r.driving && r.drive && <span>{say(C.fuel, l)} {Math.round(r.fuel)} · {Math.round(Math.abs(r.drive.speed) * 3.6)} km/h</span>}</div>;
 }

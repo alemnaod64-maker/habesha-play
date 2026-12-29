@@ -122,3 +122,4 @@ nav{display:flex;flex-wrap:wrap;gap:6px}nav button{flex:1 1 auto;min-height:44px
 .mini{border:2px solid rgba(255,255,255,.85);box-shadow:0 2px 12px rgba(0,0,0,.3)}
 .where b{letter-spacing:.2px}.coins,.where .way{font-variant-numeric:tabular-nums}
 .zoomB button{background:rgba(8,18,38,.34);color:#fff;border:1px solid rgba(255,255,255,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-weight:600}
+.stars{letter-spacing:1px;color:#ffd34d}.stars i{font-style:normal;color:rgba(255,255,255,.35)}

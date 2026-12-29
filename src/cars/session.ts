@@ -42,6 +42,8 @@ export class Cars {
   }
   /** Takes a parked car after the server has agreed. */
   take(spot: (typeof PARKED)[number], id: number) { this.taken.add(spot.id); this.drive = new Drive(spot.x, spot.z, spot.h, VEHICLES[spot.vehicle], '#3b3b3b'); this.car = { id, vehicle: spot.vehicle, stolen: true }; this.fuel = 10; this.rep = { m: 0, s: 0 }; this.chase = 20; }
+  /** Takes a car stopped in the traffic after the server has agreed. */
+  takeAt(x: number, z: number, h: number, vehicle: VehicleId, tint: string, id: number) { this.drive = new Drive(x, z, h, VEHICLES[vehicle], tint); this.car = { id, vehicle, stolen: true }; this.fuel = 12; this.rep = { m: 0, s: 0 }; this.chase = 20; }
   exit() {
     const d = this.drive; if (!d || !this.car) return; const s = Math.sin(d.h), c = Math.cos(d.h); this.own.set(this.car.id, d); this.drive = null; d.speed = 0; this.car = null; return { x: d.x - c * 2.1, z: d.z + s * 2.1 };
   }
@@ -71,7 +73,7 @@ export class Cars {
     const me = ctx.me, w = me?.cars?.wanted; this.chase -= dt;
     if (this.drive && this.car?.stolen && !w && this.chase <= 0 && !this.busy && this.drive.speed > 2) { this.busy = true; this.chase = 20; void ctx.act('chase').then(() => { this.busy = false; }); }
     if (!w) return; const px = ctx.p.x, pz = ctx.p.z;
-    if (!this.police.length) { const at = FAR.map((k) => CHECKPOINTS[k]).concat([POLICE_BASE]).sort((a, b) => Math.hypot(b.x - px, b.z - pz) - Math.hypot(a.x - px, a.z - pz)).find((k) => Math.hypot(k.x - px, k.z - pz) > 45) ?? POLICE_BASE; this.police = [new Police(at.x, at.z + 3, Math.PI / 2), new Police(at.x - 7, at.z - 3, Math.PI / 2)]; ctx.say(C.police); }
+    if (!this.police.length) { const at = FAR.map((k) => CHECKPOINTS[k]).concat([POLICE_BASE]).sort((a, b) => Math.hypot(b.x - px, b.z - pz) - Math.hypot(a.x - px, a.z - pz)).find((k) => Math.hypot(k.x - px, k.z - pz) > 45) ?? POLICE_BASE; const n = Math.min(3, Math.max(1, me?.cars?.stars ?? 2)); this.police = [new Police(at.x, at.z + 3, Math.PI / 2), new Police(at.x - 7, at.z - 3, Math.PI / 2), new Police(at.x + 7, at.z - 3, Math.PI / 2)].slice(0, n); ctx.say(C.police); }
     let near = 999; const base = ctx.world.moving;
     for (const q of this.police) { ctx.world.moving = [...base, ...this.colliders(q), ...(this.drive ? [] : [])]; near = Math.min(near, q.chase(dt, px, pz, ctx.world, ctx.p.y)); } ctx.world.moving = base;
     const slow = (this.drive ? Math.abs(this.drive.speed) : ctx.p.speed) < 5.5; this.arrest = near < 5.2 && slow ? this.arrest + dt : Math.max(0, this.arrest - dt);

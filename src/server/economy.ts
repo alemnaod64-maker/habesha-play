@@ -9,7 +9,7 @@ export type Crop = 'barley' | 'sorghum' | 'teff' | 'coffee';
 export const CROPS: readonly Crop[] = ['barley', 'sorghum', 'teff', 'coffee'];
 export type Season = 'kremti' | 'qewi' | 'hagay' | 'tsdya';
 export interface Plot { n: number; state: 'rough' | 'ready' | 'growing'; crop: Crop | null; planted: number | null; ripe: number | null; need: number; watered: number }
-export interface CarsState { catalog: { id: string; price: number; tank: number }[]; garage: { id: number; vehicle: string; fuel: number; stolen: boolean }[]; wanted: number | null; fine: number; repaint: number; jobs: { n: number; from: string; to: string; metres: number; pay: number; started: boolean; done: boolean }[] }
+export interface CarsState { catalog: { id: string; price: number; tank: number }[]; garage: { id: number; vehicle: string; fuel: number; stolen: boolean }[]; wanted: number | null; stars?: number | null; fine: number; repaint: number; jobs: { n: number; from: string; to: string; metres: number; pay: number; started: boolean; done: boolean }[] }
 /** Friends are known by their code only. */
 export interface Social { code: string; friends: { code: string; name: string; level: number; xp: number; wins: number }[]; asked: string[]; incoming: { code: string; name: string }[] }
 export interface GameEvent { id: string; coins: number; xp: number; days: number; start: string; open: boolean; claimed: boolean }
