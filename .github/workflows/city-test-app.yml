@@ -1,0 +1,33 @@
+# Builds the Android test app (an installable APK) on GitHub's computers and puts it on a Releases page, so testers can download it on their phones.
+# It is a debug build for testing only: Google Play needs a signed release bundle (.aab) instead.
+name: Habesha Play City test app
+on:
+  push:
+    branches: [city-test]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npx vite build && rm -f dist/assets/*.woff
+      - run: npx cap sync android
+      - run: chmod +x android/gradlew && cd android && ./gradlew --no-daemon assembleDebug
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk Habesha-Play-City-test.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: Habesha-Play-City-test, path: Habesha-Play-City-test.apk }
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: city-test-${{ github.run_number }}
+          name: Habesha Play City test ${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          prerelease: true
+          body: "Test build for Android phones. On the phone: open this page, download Habesha-Play-City-test.apk, open it and allow installing from this source. Not for Google Play."
+          files: Habesha-Play-City-test.apk

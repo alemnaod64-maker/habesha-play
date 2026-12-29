@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ti">
+<head>
+<meta charset="utf-8">
+<title>Habesha Play City</title>
+<meta name="claude:search" content="A 3D open-city driving game by Habesha Play, set in an original highland city inspired by Asmara. Drive a sports car or walk along palm avenues and art-deco streets at sunset, night, dawn or day, and deliver coffee before time runs out. Touch and keyboard controls, map, Tigrinya and English labels. An open-world car game with warm evening light.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<style>
+:root{color-scheme:dark;--ink:#fff6e6;--dark:rgba(28,17,10,.72);--gold:#ffc23d;--red:#d23a25}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#2a1620;color:var(--ink);font:500 16px/1.35 Figtree,"Noto Sans Ethiopic",system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s}.ready #view{opacity:1}
+button{font:700 15px/1.15 Figtree,"Noto Sans Ethiopic",sans-serif;color:var(--ink);background:var(--dark);border:0;border-radius:14px;min-height:48px;padding:8px 16px;cursor:pointer;touch-action:none}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}button small{display:block;font-weight:500;font-size:13px;opacity:.85}
+#title{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(20px,5vw,64px);background:linear-gradient(to top,rgba(30,10,14,.82),rgba(30,10,14,.25) 48%,transparent 70%);transition:opacity .5s}
+#title h1{margin:0;font:900 clamp(52px,12vw,132px)/.98 "Noto Sans Ethiopic",sans-serif;text-shadow:0 4px 30px rgba(50,5,10,.5)}
+#title p{margin:10px 0 22px;font-size:clamp(16px,2.2vw,20px);max-width:44ch}
+#start{background:var(--red);font-size:22px;padding:14px 40px;border-radius:16px}
+.play #title{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+#hud{position:fixed;inset:0;pointer-events:none;opacity:0}.play #hud{opacity:1}#hud button,#pad{pointer-events:auto}
+#map{position:absolute;left:14px;top:14px;width:132px;height:132px;border-radius:50%;border:3px solid var(--gold);background:#3b3024}
+#far{position:absolute;left:14px;top:150px;width:132px;text-align:center;font-weight:700;text-shadow:0 1px 5px #000}
+#top{position:absolute;right:14px;top:14px;display:flex;gap:8px;align-items:center}#coins{background:var(--dark);border-radius:14px;min-height:48px;padding:0 16px;display:flex;align-items:center;gap:7px;font-weight:700;font-size:18px}
+#menu{position:absolute;right:14px;top:70px;display:grid;gap:8px;width:200px}#menu button{text-align:left}
+#job{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:var(--dark);border-radius:14px;padding:6px 20px;text-align:center;font-size:14px}#left{display:block;font:900 32px/1 Figtree}.late{background:var(--red)!important}
+#say{position:absolute;left:50%;top:26%;transform:translate(-50%,10px);text-align:center;opacity:0;transition:.35s;text-shadow:0 2px 14px #000,0 0 3px #000;width:min(92vw,560px)}#say.show{opacity:1;transform:translate(-50%,0)}#sayTi{display:block;font:900 clamp(26px,5vw,42px)/1.15 "Noto Sans Ethiopic"}
+#toast{position:absolute;left:50%;top:44%;font:900 34px Figtree,"Noto Sans Ethiopic";color:var(--gold);text-shadow:0 2px 10px #000;opacity:0}#toast.pop{animation:pop 1.6s}@keyframes pop{0%{opacity:0;transform:translate(-50%,20px)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-50px)}}
+#gauge{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);text-align:center;text-shadow:0 2px 10px #000}#speed{font:900 54px/.9 Figtree;display:block;font-variant-numeric:tabular-nums}
+#pad{position:absolute;left:24px;bottom:24px;width:148px;height:148px;border-radius:50%;background:rgba(28,17,10,.42);border:2px solid rgba(255,246,230,.4);touch-action:none}#knob{position:absolute;inset:43px;border-radius:50%;background:var(--ink);opacity:.88}
+#acts{position:absolute;right:20px;bottom:20px;display:grid;grid-template-columns:auto auto;gap:12px;align-items:end;justify-items:end}#acts button{border-radius:50%;width:84px;height:84px;padding:0}#acts #gas{width:108px;height:108px;background:rgba(210,58,37,.86);font-size:20px}#acts .on{filter:brightness(1.4)}
+#swap{background:var(--gold)!important;color:#2a1708!important}.walk #brake,.walk #drift{visibility:hidden}
+#keys{position:absolute;left:14px;bottom:14px;font-size:14px;text-shadow:0 1px 5px #000;display:none}
+@media(hover:hover) and (pointer:fine){#pad,#gas,#brake,#drift{display:none}#keys{display:block}}
+@media(max-height:460px){#map{width:104px;height:104px}#far{top:120px;width:104px}#pad{width:124px;height:124px;bottom:12px}#knob{inset:36px}#acts button{width:70px;height:70px}#acts #gas{width:88px;height:88px}#speed{font-size:40px}}
+@media(max-width:560px){#job{top:72px;left:auto;right:14px;transform:none}#menu{top:150px}#pad{width:126px;height:126px;left:14px}#knob{inset:37px}#acts{right:12px}#acts button{width:72px;height:72px}#acts #gas{width:92px;height:92px}#gauge{bottom:190px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="hud">
+  <canvas id="map" width="180" height="180" aria-label="Map"></canvas><div id="far"></div>
+  <div id="job" hidden><span id="left">0</span>ቡን <span id="stops"></span></div>
+  <div id="top"><div id="coins"><span id="money">0</span> ናቕፋ</div><button id="menuB" aria-expanded="false">Menu</button></div>
+  <div id="menu" hidden><button id="timeB">ሰዓት ቀይር<small>Change time of day</small></button><button id="paintB">ሕብሪ መኪና<small>Car colour</small></button><button id="resetB">መኪና መልስ<small>Reset car</small></button><button id="qualityB">Picture: auto</button><button id="soundB">Sound on</button></div>
+  <div id="say" role="status"><span id="sayTi"></span><span id="sayEn"></span></div><div id="toast"></div>
+  <div id="gauge"><span id="speed">0</span>km/h</div>
+  <div id="pad" aria-label="Steering"><div id="knob"></div></div>
+  <div id="acts"><button id="swap"><span id="swapTi">ውጻእ</span><small id="swapEn">Get out</small></button><button id="drift">ኣንሸራት<small>Drift</small></button><button id="brake">ደው በል<small>Brake</small></button><button id="gas"><span id="gasTi">ሂድ</span><small id="gasEn">Go</small></button></div>
+  <div id="keys">WASD or arrows: drive and walk. Space: drift. E: get in or out. Shift: run. Drag: look around</div>
+</div>
+<div id="title"><h1>ሓበሻ ፕለይ</h1><p id="intro">Drive through a highland city at sunset and deliver coffee before time runs out.</p><button id="start" disabled>ይጽዓን ኣሎ<small>Loading</small></button></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
