@@ -45,7 +45,7 @@ import type { Answer } from './server/door';
 import { Economy, browserSlot, growth, type Purse } from './server/economy';
 import { E, TROUBLE } from './i18n/economy';
 import { Cars, steerOf, type Ctx } from './cars/session';
-import { CASINO, DEALER, FOOD, FOOD_SPOTS, RELEASE, type Parked as ParkedSpot } from './cars/cars';
+import { PARKED, CASINO, DEALER, FOOD, FOOD_SPOTS, RELEASE, type Parked as ParkedSpot } from './cars/cars';
 import { C } from './i18n/cars';
 import { COUNTERS, DROPS, LOST, PLOT, PLOTS, SACK, SELLER } from './village/farm';
 import type { FarmFrame } from './render/view';
@@ -185,7 +185,7 @@ export class Game {
   startCarJob(n: number) { const j = this.eco.me?.cars?.jobs.find((k) => k.n === n); if (!j) return; this.rides.job = { n, stage: 'pickup', from: j.from, to: j.to }; this.mark(`cp-${j.from}`); this.endTalk(); this.tell(C.pickup); }
   private leaveCar() { const d = this.rides.drive; if (!d) return; const at = this.rides.exit(); if (at) this.player.place(at.x, at.z, d.h); this.audio.thud(); }
   /** Stops a car of the traffic and drives off in it. The server decides; the driver walks away. */
-  private async hijack(c: Car) { if (this.sending) return; this.sending = true; c.speed = 0; try { const vehicle = c.kind === 'taxi' ? 'family' : 'city', a = await this.act('hijack', { vehicle }); if (a.error) this.tell(TROUBLE[a.error] ?? C.account); if (a.ok) { const g = this.eco.me?.cars?.garage.find((e) => e.stolen); if (g) { this.cars.splice(this.cars.indexOf(c), 1); this.rides.takeAt(c.x, c.z, c.h, vehicle, c.tint, g.id); this.idleLook = 0; this.tell(C.hot); } } } finally { this.sending = false; } }
+  private async hijack(c: Car) { if (this.sending) return; this.sending = true; c.speed = 0; try { const vehicle = c.kind === 'taxi' ? 'family' : 'city', a = await this.act('hijack', { vehicle }); if (a.error) this.tell(TROUBLE[a.error] ?? C.account); if (a.ok) { const g = this.eco.me?.cars?.garage.find((e) => e.stolen); if (g) { this.cars.splice(this.cars.indexOf(c), 1); const more = makeTraffic().find((k) => k.kind !== 'bus' && k.tint === c.tint && Math.hypot(k.x - c.x, k.z - c.z) > 60); if (more) this.cars.push(more); this.rides.takeAt(c.x, c.z, c.h, vehicle, c.tint, g.id); this.idleLook = 0; this.tell(C.hot); } } } finally { this.sending = false; } }
   private async stealCar(spot: ParkedSpot) { if (this.sending) return; this.sending = true; try { const a = await this.act('steal', { spot: spot.id }); if (a.error) this.tell(TROUBLE[a.error] ?? C.account); if (a.ok) { const g = this.eco.me?.cars?.garage.find((e) => e.stolen); if (g) { this.rides.take(spot, g.id); this.tell(C.hot); } } } finally { this.sending = false; } }
   /** The delivery under way: n of the day and where it goes. */
   private autoJoin = false;
@@ -196,7 +196,10 @@ export class Game {
     const f = this.food; if (!f || !this.inCity || (this.foodBusy -= dt) > 0) return; const at = FOOD_SPOTS[f.to], p = this.player; if (!at || Math.hypot(at.x - p.x, at.z - p.z) > 7) return; this.foodBusy = 3;
     void this.act('foodFinish', { n: f.n }).then((a) => { if (a.ok) { this.food = null; this.audio.notes(660, 880); this.tell(C.foodDone, `+${a.ok.coins}`); } else if (a.error === 'late' || a.error === 'already') { this.food = null; this.tell(C.foodCold); } });
   }
-  private carWatch(dt: number) { if (!this.inCity || !this.eco.me) return; this.rides.sync(this.eco.me); this.rides.watch(dt, this.ctx(), (fine) => { this.player.place(RELEASE.x, RELEASE.z, RELEASE.h); this.open({ kind: 'caught', fine }); }); }
+  /** The mark on the map follows the job: first crossing, second crossing, and back to the first after an arrest. */
+  private jobAt = '';
+  private jobMark() { const j = this.rides.job, at = j ? `cp-${j.stage === 'pickup' ? j.from : j.to}` : ''; if (at === this.jobAt) return; if (at) this.mark(at); else if (this.snapshot.marker === this.jobAt) this.mark(null); this.jobAt = at; }
+  private carWatch(dt: number) { if (!this.inCity || !this.eco.me) return; this.rides.sync(this.eco.me); this.jobMark(); this.rides.watch(dt, this.ctx(), (fine) => { this.player.place(RELEASE.x, RELEASE.z, RELEASE.h); this.open({ kind: 'caught', fine }); }); }
   private tell(l: readonly [string, string, string], big?: string) { this.queue.push({ key: 'purse', note: big, text: say(l, this.snapshot.settings.lang) }); }
   private job(kind: 'carry' | 'find' | 'deliver' | 'harvest') { return this.eco.me?.missions.find((m) => m.kind === kind && !m.done); }
   /** Sends one request and shows what came of it. */
@@ -366,9 +369,11 @@ export class Game {
 
   /** A tap on a car: get in if it is close, else say to walk closer. */
   private tapped(sx: number, sy: number) {
-    if (!this.inCity || this.rides.driving || this.inRoom || this.inShop || this.match || this.riding) return; const p = this.player, g = this.view.pick?.(sx, sy, p.y); if (!g) return;
-    const own = this.rides.nearOwn(g.x, g.z, 2.6), hot = own ? null : this.rides.nearParked(g.x, g.z, 2.6), lane = own || hot ? null : this.cars.filter((c) => c.kind !== 'bus').find((c) => Math.hypot(c.x - g.x, c.z - g.z) < 3), c = own ? own.d : hot ?? lane; if (!c) return;
-    if (Math.hypot(c.x - p.x, c.z - p.z) > 7) { this.tell(C.closer); return; }
+    if (!this.inCity || this.rides.driving || this.inRoom || this.inShop || this.match || this.riding) return; const p = this.player;
+    // Every car near enough to see well; a car bought or taken earlier wins over one standing in the same place.
+    const all = [...[...this.rides.own].map(([id, d]) => ({ x: d.x, z: d.z, own: { id }, hot: null, lane: null })), ...PARKED.filter((k) => !this.rides.taken.has(k.id)).map((k) => ({ x: k.x, z: k.z, own: null, hot: k, lane: null })), ...this.cars.filter((c) => c.kind !== 'bus').map((c) => ({ x: c.x, z: c.z, own: null, hot: null, lane: c }))].filter((c) => Math.hypot(c.x - p.x, c.z - p.z) < 40);
+    const c = all[this.view.touch?.(sx, sy, p.y, all) ?? -1]; if (!c) return; const { own, hot, lane } = c;
+    if (Math.hypot(c.x - p.x, c.z - p.z) > 15) { this.tell(C.closer); return; }
     if (!this.eco.me) { this.tell(C.account); return; }
     if (own) { if (this.rides.enter(own.id, this.eco.me)) { this.audio.thud(); this.idleLook = 0; this.tell(C.needCar); } } else if (hot) void this.stealCar(hot); else if (lane) void this.hijack(lane);
   }

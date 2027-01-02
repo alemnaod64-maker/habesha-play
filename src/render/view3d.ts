@@ -115,6 +115,11 @@ export class View3D implements View {
     const el = this.renderer.domElement, v = new THREE.Vector2((sx / el.clientWidth) * 2 - 1, -(sy / el.clientHeight) * 2 + 1), r = new THREE.Raycaster(); r.setFromCamera(v, this.camera); const p = new THREE.Vector3();
     return r.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -(y + 0.6)), p) ? { x: p.x, z: p.z } : null;
   }
+  touch(sx: number, sy: number, y: number, cars: readonly { x: number; z: number }[]) {
+    const el = this.renderer.domElement, r = new THREE.Raycaster(); r.setFromCamera(new THREE.Vector2((sx / el.clientWidth) * 2 - 1, -(sy / el.clientHeight) * 2 + 1), this.camera);
+    let best = -1, bd = 1; cars.forEach((c, i) => { const at = new THREE.Vector3(c.x, y + 0.75, c.z); if (at.clone().sub(r.ray.origin).dot(r.ray.direction) < 0) return; const d = Math.sqrt(r.ray.distanceSqToPoint(at)) / (1.7 + at.distanceTo(r.ray.origin) * 0.03); if (d < bd) { bd = d; best = i; } });
+    return best;
+  }
   private look(f: Frame) {
     const { at, yaw, pitch } = f, eye = f.title ? 1.18 : f.riding ? 1.5 + (f.riding.breed.seat - 0.8) * f.seat : f.player.bench ? 1.15 : 1.5, cp = Math.cos(pitch), dx = -Math.sin(yaw) * cp, dy = Math.sin(pitch), dz = -Math.cos(yaw) * cp;
     // The aim follows height softly, so steps and jumps do not shake the view.

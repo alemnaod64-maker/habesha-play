@@ -16,7 +16,7 @@ export function Dealer({ game, s }: { game: Game; s: Snapshot }) {
       {!g.stolen && <button disabled={busy || g.fuel >= tank - 1} onClick={() => void game.act('refuel', { car: g.id, litres: Math.floor(tank - g.fuel) })}>{say(C.refuel, l)}</button>}
       {g.stolen && <button disabled={busy || me!.coins < c.repaint || !!c.wanted} onClick={() => void game.act('repaint', { car: g.id })}>{say(C.repaint, l)} <Coin n={c.repaint} /></button>}</div>; })}</div>}
     <h3>{say(C.jobs, l)}</h3><details className="how"><summary>?</summary><p>{say(C.jobsWhy, l)}</p></details>
-    <div className="rows">{c.jobs.map((j) => <div key={j.n}><span><b>{say(CHECKPOINT_NAME[j.from], l)} → {say(CHECKPOINT_NAME[j.to], l)}</b><small>{j.metres} m · <Coin n={j.pay} /></small></span>{j.done ? <small>{say(C.done, l)}</small> : <button disabled={busy || c.garage.filter((g) => !g.stolen).length === 0} onClick={() => game.startCarJob(j.n)}>{say(C.take, l)}</button>}</div>)}</div>
+    <div className="rows">{c.jobs.map((j) => <div key={j.n}><span><b>{say(CHECKPOINT_NAME[j.from], l)} → {say(CHECKPOINT_NAME[j.to], l)}</b><small>{j.metres} m · <Coin n={j.pay} /></small></span>{j.done ? <small>{say(C.done, l)}</small> : <button disabled={busy} onClick={() => game.startCarJob(j.n)}>{say(C.take, l)}</button>}</div>)}</div>
   </>;
 }
 export function Caught({ s, fine }: { s: Snapshot; fine: number }) {

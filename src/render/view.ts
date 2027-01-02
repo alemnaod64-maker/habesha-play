@@ -24,6 +24,8 @@ export interface View {
   render(f: Frame): void;
   /** The point on the ground under a place on the screen, if this view can tell. */
   pick?(sx: number, sy: number, y: number): { x: number; z: number } | null;
+  /** Which of these cars is under a finger on the screen, by its body and not by the ground behind it. */
+  touch?(sx: number, sy: number, y: number, cars: readonly { x: number; z: number }[]): number;
   stats(): Stats;
   dispose(): void;
 }

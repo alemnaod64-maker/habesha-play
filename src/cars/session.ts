@@ -14,7 +14,7 @@ export interface Job { n: number; stage: 'pickup' | 'deliver'; from: string; to:
 const FAR = ['c6', 'c1', 'c2'] as const;
 export class Cars {
   drive: Drive | null = null; car: { id: number; vehicle: VehicleId; stolen: boolean } | null = null; police: Police[] = []; fuel = 0; job: Job | null = null; busted: { fine: number } | null = null; taken = new Set<string>();
-  private own = new Map<number, Drive>(); private arrest = 0; private away = 0; private chase = 0; private busy = false; private rep = { m: 0, s: 0 }; private warned = false;
+  readonly own = new Map<number, Drive>(); private arrest = 0; private away = 0; private chase = 0; private busy = false; private rep = { m: 0, s: 0 }; private warned = false;
   get driving() { return !!this.drive; }
   get wanted() { return this.police.length > 0; }
   /** Parked cars, own cars, the one being driven and the police: what is drawn. */
@@ -77,7 +77,7 @@ export class Cars {
     let near = 999; const base = ctx.world.moving;
     for (const q of this.police) { ctx.world.moving = [...base, ...this.colliders(q), ...(this.drive ? [] : [])]; near = Math.min(near, q.chase(dt, px, pz, ctx.world, ctx.p.y)); } ctx.world.moving = base;
     const slow = (this.drive ? Math.abs(this.drive.speed) : ctx.p.speed) < 5.5; this.arrest = near < 5.2 && slow ? this.arrest + dt : Math.max(0, this.arrest - dt);
-    if (this.arrest > 1 && ctx.now - w > 6500 && !this.busy) { this.busy = true; void ctx.act('arrest').then((a) => { this.busy = false; if (a.ok) { this.drive = null; this.car = null; this.taken.clear(); this.police = []; this.job = null; this.arrest = 0; onBusted(Number(a.ok.fine ?? 0)); } else this.arrest = 0.4; }); }
+    if (this.arrest > 1 && ctx.now - w > 6500 && !this.busy) { this.busy = true; void ctx.act('arrest').then((a) => { this.busy = false; if (a.ok) { this.drive = null; this.car = null; this.taken.clear(); this.police = []; if (this.job) this.job.stage = 'pickup'; this.arrest = 0; onBusted(Number(a.ok.fine ?? 0)); } else this.arrest = 0.4; }); }
     this.away = near > 55 ? this.away + dt : 0; if (this.away > 7 && ctx.now - w > 46000 && !this.busy) { this.busy = true; void ctx.act('escape').then((a) => { this.busy = false; if (a.ok) { this.police = []; this.away = 0; ctx.say(C.gone); } }); }
   }
   release(ctx: Ctx) { ctx.place(RELEASE.x, RELEASE.z, RELEASE.h); }

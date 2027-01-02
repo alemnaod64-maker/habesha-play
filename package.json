@@ -1,7 +1,7 @@
 {
   "name": "habesha-play-next",
   "private": true,
-  "version": "2.0.0-stage.12b",
+  "version": "2.0.0-stage.12c",
   "type": "module",
   "scripts": {
     "dev": "vite",
